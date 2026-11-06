@@ -32,7 +32,7 @@
     "country": "Deutschland",
     "title": "Berlin",
     "heading": "Die Grenze",
-    "p1": "Im Herbst 2015 war das Berliner Landesamt für Gesundheit und Soziales (LaGeSo) in Moabit überfordert. Die Menschen warteten tage- und wochenlang davor, ab dem frühen Morgen, in der Kälte.<fn>thelocal-lageso-boss</fn><fn>boell-lageso</fn> Freiwillige von „Moabit hilft“ verteilten Essen, Wasser und medizinische Hilfe.<fn>quartz-berlin-2016</fn><fn>thelocal-lageso-boss</fn> Im Dezember 2015 trat der Leiter des Amtes zurück.<fn>thelocal-lageso-boss</fn>",
+    "p1": "Im Herbst 2015 war das Berliner Landesamt für Gesundheit und Soziales (LaGeSo) in Moabit überfordert. Die Menschen warteten tage- und wochenlang davor, ab dem frühen Morgen, in der Kälte.<fn>thelocal-lageso-boss</fn><fn>boell-lageso</fn> Freiwillige von „Moabit hilft“ verteilten Essen und Wasser und leisteten medizinische Hilfe.<fn>quartz-berlin-2016</fn><fn>thelocal-lageso-boss</fn> Im Dezember 2015 trat der Leiter des Amtes zurück.<fn>thelocal-lageso-boss</fn>",
     "p2": "Berlin brachte Menschen unter, wo es nur ging. Im Januar 2016 lebten 2.500 Menschen in den Hangars des ehemaligen Flughafens Tempelhof, Schauplatz der Berliner Luftbrücke 1948/49. Es gab nicht genug Wasser vor Ort; Busse fuhren die Menschen zum Duschen in öffentliche Bäder.<fn>thelocal-tempelhof</fn>",
     "p3": "2015 suchten 1,3 Millionen Menschen in Europa Asyl.<fn>bvmn-context</fn>",
     "p4": "Deutschland zählte 2015 476.649 Asylanträge und 2016 745.545.<fn>bpb-asylantraege</fn> Das Erfassungssystem registrierte 2015 rund 1,1 Millionen Ankünfte; ohne Doppelzählungen waren es etwa 890.000 Menschen.<fn>bamf-migrationsbericht-2015</fn>",
@@ -71,7 +71,7 @@
     "country": "Österreich",
     "title": "Wien",
     "heading": "Vier Tage",
-    "p1": "Im September 2015 schloss Ungarn seine Grenze zu Serbien: ein Zaun, 4 Meter hoch und 175 km lang, fertig am 15. September.<fn>bvmn-context</fn><fn>rferl-hungary-croatia</fn> Die Menschen wichen nach Westen aus, nach Kroatien.<fn>euobserver-croatia-buses</fn>",
+    "p1": "Im September 2015 schloss Ungarn seine Grenze zu Serbien: ein Zaun, 4 Meter hoch und 175 km lang, fertig am 15. September.<fn>bvmn-context</fn><fn>rferl-hungary-croatia</fn> Die Menschen wichen nach Westen aus, nach Kroatien.<fn>euobserver-croatia-buses</fn> Am 16. Oktober schloss Ungarn auch seine Grenze zu Kroatien.<fn>rferl-hungary-croatia</fn>",
     "p2": "Dann öffneten die Länder entlang der Route einen „Korridor“: Griechenland, Nordmazedonien, Serbien, Kroatien, Slowenien und Österreich.<fn>bvmn-context</fn> Mit Transitpapieren durften die Menschen Bus und Zug nehmen.<fn>unicef-fyrom-serbia-2015</fn> Von den griechischen Inseln bis Wien dauerte es etwa vier Tage. Für kurze Zeit war es laut dem Border Violence Monitoring Network „der einzige legalisierte Zugang zum Kontinent“.<fn>bvmn-context</fn>",
     "p3": "In der Nacht vom 4. auf den 5. September 2015 ließen Österreich und Deutschland Tausende Menschen einreisen, die am Budapester Bahnhof Keleti festsaßen.<fn>icmpd-2015-review</fn>",
     "p4": "Am Wiener Hauptbahnhof nannten sich Freiwillige „Train of Hope“. Sie betrieben eine Küche, eine Erste-Hilfe-Station, eine Rechtsberatung und einen Suchdienst für Vermisste. Ihre Listen zeigen Anfang September 2015 1.000 Ankünfte pro Tag, später über 5.000. Allein am 14. September kamen mehr als 5.000 Menschen an.<fn>globalvoices-train-of-hope</fn>",
@@ -88,7 +88,7 @@
       },
       "a3": {
         "name": "Train of Hope",
-        "role": "Freiwillige betrieben eine Küche, Erste Hilfe, eine Rechtsberatung und einen Suchdienst für Vermisste"
+        "role": "Freiwillige betrieben eine Küche, eine Erste-Hilfe-Station, eine Rechtsberatung und einen Suchdienst für Vermisste"
       },
       "a4": {
         "name": "Amnesty International",

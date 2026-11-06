@@ -32,7 +32,7 @@
     "country": "Germany",
     "title": "Berlin",
     "heading": "The limit",
-    "p1": "In autumn 2015, Berlin’s registration office, LaGeSo in Moabit, could not cope. People waited outside for days and weeks, from early morning, in the cold.<fn>thelocal-lageso-boss</fn><fn>boell-lageso</fn> Volunteers from “Moabit hilft” handed out food, water and medical help.<fn>quartz-berlin-2016</fn><fn>thelocal-lageso-boss</fn> In December 2015, the head of the office resigned.<fn>thelocal-lageso-boss</fn>",
+    "p1": "In autumn 2015, Berlin’s registration office, LaGeSo in Moabit, could not cope. People waited outside for days and weeks, from early morning, in the cold.<fn>thelocal-lageso-boss</fn><fn>boell-lageso</fn> Volunteers from “Moabit hilft” handed out food and water and gave medical help.<fn>quartz-berlin-2016</fn><fn>thelocal-lageso-boss</fn> In December 2015, the head of the office resigned.<fn>thelocal-lageso-boss</fn>",
     "p2": "Berlin housed people wherever it could. In January 2016, 2,500 people lived in the hangars of the old Tempelhof airport, the site of the 1948–49 Berlin Airlift. There was not enough water on site; buses took people to public pools to shower.<fn>thelocal-tempelhof</fn>",
     "p3": "In 2015, 1.3 million people asked for asylum in Europe.<fn>bvmn-context</fn>",
     "p4": "Germany counted 476,649 asylum applications in 2015 and 745,545 in 2016.<fn>bpb-asylantraege</fn> Its arrival system recorded about 1.1 million people in 2015; after removing double counts, the real number was around 890,000.<fn>bamf-migrationsbericht-2015</fn>",
@@ -71,7 +71,7 @@
     "country": "Austria",
     "title": "Vienna",
     "heading": "Four days",
-    "p1": "In September 2015, Hungary closed its border with Serbia: a fence, 4 metres tall and 175 km long, finished on 15 September.<fn>bvmn-context</fn><fn>rferl-hungary-croatia</fn> People turned west, to Croatia.<fn>euobserver-croatia-buses</fn>",
+    "p1": "In September 2015, Hungary closed its border with Serbia: a fence, 4 metres tall and 175 km long, finished on 15 September.<fn>bvmn-context</fn><fn>rferl-hungary-croatia</fn> People turned west, to Croatia.<fn>euobserver-croatia-buses</fn> On 16 October, Hungary also closed its border with Croatia.<fn>rferl-hungary-croatia</fn>",
     "p2": "Then the countries along the route opened a “corridor”: Greece, North Macedonia, Serbia, Croatia, Slovenia and Austria.<fn>bvmn-context</fn> With transit papers, people could take buses and trains.<fn>unicef-fyrom-serbia-2015</fn> From the Greek islands to Vienna took about four days. For a short time, the Border Violence Monitoring Network writes, it was “the only legalised gateway into the continent”.<fn>bvmn-context</fn>",
     "p3": "On the night of 4 to 5 September 2015, Austria and Germany let in thousands of people who had been stuck at Budapest’s Keleti station.<fn>icmpd-2015-review</fn>",
     "p4": "At Vienna’s main station, volunteers called themselves “Train of Hope”. They ran a kitchen, a first aid post, a legal desk and a missing persons desk. Their lists show 1,000 arrivals a day at the start of September 2015, rising to over 5,000. On 14 September alone, more than 5,000 people arrived.<fn>globalvoices-train-of-hope</fn>",
@@ -88,7 +88,7 @@
       },
       "a3": {
         "name": "Train of Hope",
-        "role": "volunteers ran a kitchen, first aid, a legal desk and a missing persons desk"
+        "role": "volunteers ran a kitchen, a first aid post, a legal desk and a missing persons desk"
       },
       "a4": {
         "name": "Amnesty International",
