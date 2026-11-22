@@ -1,3 +1,4 @@
+// Approved exception: WebGL/data colour scale, not a UI class
 import { Color } from 'three'
 
 export interface ElevationStop {
@@ -14,7 +15,10 @@ export const ELEVATION_COLOURS: readonly ElevationStop[] = [
 
 export const WALL_COLOUR = '#c8c6c2'
 
-const stops = ELEVATION_COLOURS.map(stop => ({ metres: stop.metres, colour: new Color(stop.colour) }))
+const stops = ELEVATION_COLOURS.map(stop => ({
+  metres: stop.metres,
+  colour: new Color(stop.colour),
+}))
 
 /** Writes the linear-space colour for an elevation in metres into `target`. */
 export function elevationColour(metres: number, target: Color): Color {

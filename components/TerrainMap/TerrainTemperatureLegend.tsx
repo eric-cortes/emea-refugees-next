@@ -1,8 +1,14 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'motion/react'
 import { useFormatter, useTranslations } from 'next-intl'
-import { BAND_COLOURS, BAND_MIN, BAND_SIZE, LAPSE_RATE_PER_METRE, type Season } from './season-temperatures'
+import {
+  BAND_COLOURS,
+  BAND_MIN,
+  BAND_SIZE,
+  LAPSE_RATE_PER_METRE,
+  type Season,
+} from './season-temperatures'
 
 interface Props {
   season: Season
@@ -11,8 +17,13 @@ interface Props {
   animateIn?: boolean
 }
 
-export default function TerrainTemperatureLegend({ season, first, last, animateIn = false }: Props) {
-  const reduceMotion = useReducedMotion()
+export default function TerrainTemperatureLegend({
+  season,
+  first,
+  last,
+  animateIn = false,
+}: Props) {
+  const reduceMotion = useReducedMotion() ?? false
   const t = useTranslations('mapTest.season')
   const format = useFormatter()
   // Warmest band on top, so the bar reads like the elevation legend
@@ -30,16 +41,15 @@ export default function TerrainTemperatureLegend({ season, first, last, animateI
         className="w-50"
         initial={animateIn && !reduceMotion ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.7, ease: 'easeInOut' }}
+        transition={{ duration: reduceMotion ? 0 : 0.7, ease: 'easeInOut' }}
       >
-        <p className="text-white">
-          {t('legendTitle')}
-          <br />
-          {t(`names.${season}`)}
+        <p className="text-ink whitespace-pre-line">
+          {t('legendTitle', { season: t(`names.${season}`) })}
         </p>
         <div className="mt-2 flex gap-2 py-2">
           <div className="flex h-40 w-3.5 flex-col overflow-hidden rounded-sm">
             {bands.map(band => (
+              // Approved exception: runtime geometry/data value
               <div key={band} className="flex-1" style={{ backgroundColor: BAND_COLOURS[band] }} />
             ))}
           </div>
@@ -48,9 +58,10 @@ export default function TerrainTemperatureLegend({ season, first, last, animateI
               <span
                 key={edge}
                 className="absolute left-0 -translate-y-1/2 whitespace-nowrap leading-4"
+                // Approved exception: runtime geometry/data value
                 style={{ top: `${(index / count) * 100}%` }}
               >
-                {format.number(edge).replace('-', '−')} °C
+                {t('temperature', { value: format.number(edge).replace('-', '−') })}
               </span>
             ))}
           </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'motion/react'
 import { useFormatter, useTranslations } from 'next-intl'
 import { ELEVATION_COLOURS } from './elevation-colours'
 
@@ -9,7 +9,7 @@ interface Props {
 }
 
 export default function TerrainLegend({ animateIn = false }: Props) {
-  const reduceMotion = useReducedMotion()
+  const reduceMotion = useReducedMotion() ?? false
   const t = useTranslations('mapTest.legend')
   const format = useFormatter()
   const max = ELEVATION_COLOURS[ELEVATION_COLOURS.length - 1].metres
@@ -21,20 +21,24 @@ export default function TerrainLegend({ animateIn = false }: Props) {
       <motion.div
         initial={animateIn && !reduceMotion ? { opacity: 0 } : false}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.7, ease: 'easeInOut' }}
+        transition={{ duration: reduceMotion ? 0 : 0.7, ease: 'easeInOut' }}
       >
-        <p className="text-white">{t('title')}</p>
+        <p className="text-ink">{t('title')}</p>
         <div className="mt-2 flex gap-2 py-2">
+          {/* Approved exception: runtime geometry/data value */}
           <div className="h-32 w-3.5 rounded-sm" style={{ backgroundImage: gradient }} />
           <div className="relative h-32 w-16">
             {ELEVATION_COLOURS.map((stop, index) => (
               <span
                 key={stop.metres}
                 className="absolute left-0 -translate-y-1/2 whitespace-nowrap leading-4"
+                // Approved exception: runtime geometry/data value
                 style={{ top: `${100 - percent(stop.metres)}%` }}
               >
-                {format.number(stop.metres)}
-                {index === ELEVATION_COLOURS.length - 1 ? '+' : ''} m
+                {t('metres', {
+                  value: format.number(stop.metres),
+                  suffix: index === ELEVATION_COLOURS.length - 1 ? '+' : '',
+                })}
               </span>
             ))}
           </div>

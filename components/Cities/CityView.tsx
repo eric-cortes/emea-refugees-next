@@ -1,9 +1,9 @@
-import type { City } from '@/constants/cities'
+import type { PageCity } from '@/constants/cities'
 import CityArticle from './CityArticle'
 import CityMap from './CityMap'
 
 interface CityViewProps {
-  city: City
+  city: PageCity
 }
 
 export default function CityView({ city }: CityViewProps) {

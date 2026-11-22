@@ -1,6 +1,9 @@
 import type { HTMLAttributes } from 'react'
-import { cn } from '@/utils/cn'
+import { cn } from '@/lib/cn'
 
-export default function SectionHeading({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
-  return <h2 {...props} className={cn('mt-8 mb-4 text-[1.6rem]', className)} />
+export default function SectionHeading({
+  className,
+  ...props
+}: HTMLAttributes<HTMLHeadingElement>) {
+  return <h2 {...props} className={cn('font-normal mt-8 mb-4 text-section', className)} />
 }

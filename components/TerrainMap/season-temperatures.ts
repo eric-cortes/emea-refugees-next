@@ -1,3 +1,4 @@
+// Approved exception: WebGL/data colour scale, not a UI class
 import { BufferAttribute, Color } from 'three'
 import { elevationColour } from './elevation-colours'
 import type { TerrainGeometryData } from './build-terrain-geometry'
@@ -20,11 +21,17 @@ interface SeasonClimate {
  */
 export const SEASON_CLIMATE: Record<string, SeasonClimate> = {
   germany: { referenceMetres: 37, means: { winter: 1.4, spring: 9.3, summer: 18.9, autumn: 10.1 } },
-  austria: { referenceMetres: 179, means: { winter: 0.9, spring: 10.6, summer: 20.5, autumn: 10.8 } },
+  austria: {
+    referenceMetres: 179,
+    means: { winter: 0.9, spring: 10.6, summer: 20.5, autumn: 10.8 },
+  },
   bosnia: { referenceMetres: 543, means: { winter: 0.9, spring: 9.7, summer: 19.9, autumn: 11.2 } },
   bihac: { referenceMetres: 225, means: { winter: 2.4, spring: 11.1, summer: 21.0, autumn: 12.2 } },
   greece: { referenceMetres: 92, means: { winter: 9.2, spring: 15.6, summer: 26.8, autumn: 18.8 } },
-  lesbos: { referenceMetres: 18, means: { winter: 10.1, spring: 15.3, summer: 25.6, autumn: 18.7 } },
+  lesbos: {
+    referenceMetres: 18,
+    means: { winter: 10.1, spring: 15.3, summer: 25.6, autumn: 18.7 },
+  },
   syria: { referenceMetres: 693, means: { winter: 7.0, spring: 15.9, summer: 26.3, autumn: 18.8 } },
 }
 
@@ -63,7 +70,11 @@ export function bandIndex(temperature: number): number {
 }
 
 /** Lowest and highest band index that occur on the region's top surface. */
-export function bandRange(terrain: TerrainGeometryData, regionId: string, season: Season): { first: number; last: number } {
+export function bandRange(
+  terrain: TerrainGeometryData,
+  regionId: string,
+  season: Season
+): { first: number; last: number } {
   const { heights, used, gridCount, surfaceCount } = terrain
   let low = Infinity
   let high = -Infinity
@@ -83,7 +94,12 @@ const bandColours = BAND_COLOURS.map(hex => new Color(hex))
 const colour = new Color()
 
 /** Writes the top-surface colours for `season` (elevation colours when null) into `out`, three floats per vertex. */
-export function computeSeasonColours(terrain: TerrainGeometryData, regionId: string, season: Season | null, out: Float32Array): void {
+export function computeSeasonColours(
+  terrain: TerrainGeometryData,
+  regionId: string,
+  season: Season | null,
+  out: Float32Array
+): void {
   const { heights, surfaceCount } = terrain
   for (let v = 0; v < surfaceCount; v++) {
     if (season) colour.copy(bandColours[bandIndex(temperatureAt(regionId, season, heights[v]))])
@@ -95,7 +111,11 @@ export function computeSeasonColours(terrain: TerrainGeometryData, regionId: str
 }
 
 /** Recolours the top surface in place: stepped temperature bands, or elevation colours when `season` is null. */
-export function applySeasonColours(terrain: TerrainGeometryData, regionId: string, season: Season | null): void {
+export function applySeasonColours(
+  terrain: TerrainGeometryData,
+  regionId: string,
+  season: Season | null
+): void {
   const attribute = terrain.geometry.getAttribute('color') as BufferAttribute
   computeSeasonColours(terrain, regionId, season, attribute.array as Float32Array)
   attribute.needsUpdate = true

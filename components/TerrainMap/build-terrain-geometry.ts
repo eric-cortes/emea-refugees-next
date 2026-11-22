@@ -23,7 +23,11 @@ export interface TerrainGeometryData {
   bottomY: number
 }
 
-export function buildTerrainGeometry(data: HeightmapData, region: Region, exaggeration: number): TerrainGeometryData {
+export function buildTerrainGeometry(
+  data: HeightmapData,
+  region: Region,
+  exaggeration: number
+): TerrainGeometryData {
   const { width, height, elevation, mask } = data
   const step = (STRIDE * region.metresPerPixel) / UNIT
   const gridW = Math.ceil((width - 1) / STRIDE) + 1
@@ -142,7 +146,12 @@ export function buildTerrainGeometry(data: HeightmapData, region: Region, exagge
         if (inside === 0) continue
 
         if (inside === 2 && used[corners[0]] === used[corners[2]]) {
-          const centre = (coverage[corners[0]] + coverage[corners[1]] + coverage[corners[2]] + coverage[corners[3]]) / 4
+          const centre =
+            (coverage[corners[0]] +
+              coverage[corners[1]] +
+              coverage[corners[2]] +
+              coverage[corners[3]]) /
+            4
           if (centre < 0.5) {
             for (let k = 0; k < 4; k++) {
               if (!used[corners[k]]) continue
@@ -176,7 +185,7 @@ export function buildTerrainGeometry(data: HeightmapData, region: Region, exagge
 
   let triangleCount = 0
   let wallCount = 0
-  visitCells((n) => {
+  visitCells(n => {
     triangleCount += n - 2
     for (let k = 0; k < n; k++) {
       if (isCross[k] && isCross[(k + 1) % n]) wallCount++
@@ -220,13 +229,19 @@ export function buildTerrainGeometry(data: HeightmapData, region: Region, exagge
   const pushWall = (p: number, q: number) => {
     const pb = wall + 2
     const qb = wall + 3
-    for (const [slot, source] of [[wall, p], [wall + 1, q]] as const) {
+    for (const [slot, source] of [
+      [wall, p],
+      [wall + 1, q],
+    ] as const) {
       positions[slot * 3] = positions[source * 3]
       positions[slot * 3 + 1] = positions[source * 3 + 1]
       positions[slot * 3 + 2] = positions[source * 3 + 2]
       heights[slot] = heights[source]
     }
-    for (const [slot, source] of [[pb, p], [qb, q]] as const) {
+    for (const [slot, source] of [
+      [pb, p],
+      [qb, q],
+    ] as const) {
       positions[slot * 3] = positions[source * 3]
       positions[slot * 3 + 1] = bottomY
       positions[slot * 3 + 2] = positions[source * 3 + 2]
@@ -236,7 +251,7 @@ export function buildTerrainGeometry(data: HeightmapData, region: Region, exagge
     wall += 4
   }
 
-  visitCells((n) => {
+  visitCells(n => {
     if (n === 4 && !isCross[0] && !isCross[1] && !isCross[2] && !isCross[3]) {
       // Fully inside cell: poly is a, b, d, c.
       pushTriangle(poly[0], poly[3], poly[1])

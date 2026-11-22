@@ -34,12 +34,15 @@ export function projectLaea(lat: number, lng: number): ProjectedPoint {
   const beta = Math.asin(authalicQ(phi) / QP)
   const b =
     RQ *
-    Math.sqrt(2 / (1 + Math.sin(BETA0) * Math.sin(beta) + Math.cos(BETA0) * Math.cos(beta) * Math.cos(dLam)))
+    Math.sqrt(
+      2 / (1 + Math.sin(BETA0) * Math.sin(beta) + Math.cos(BETA0) * Math.cos(beta) * Math.cos(dLam))
+    )
 
   return {
     x: FALSE_EASTING + b * D * Math.cos(beta) * Math.sin(dLam),
     y:
       FALSE_NORTHING +
-      (b / D) * (Math.cos(BETA0) * Math.sin(beta) - Math.sin(BETA0) * Math.cos(beta) * Math.cos(dLam)),
+      (b / D) *
+        (Math.cos(BETA0) * Math.sin(beta) - Math.sin(BETA0) * Math.cos(beta) * Math.cos(dLam)),
   }
 }

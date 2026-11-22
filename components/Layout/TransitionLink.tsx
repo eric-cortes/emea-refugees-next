@@ -1,6 +1,8 @@
 'use client'
 
 import type { ComponentProps, MouseEvent } from 'react'
+import { cn } from '@/lib/cn'
+import { FOCUS_RING } from '@/components/UI/focus-ring'
 import { Link, usePathname } from '@/i18n/navigation'
 import { useRouteTransition } from '@/components/Layout/RouteTransitionBoundary'
 import { normalizePathname } from '@/utils/normalize-pathname'
@@ -12,12 +14,21 @@ function splitHref(href: string): [string, string] {
   return index === -1 ? [href, ''] : [href.slice(0, index), href.slice(index)]
 }
 
-export default function TransitionLink({ href, onClick, replace, ...rest }: TransitionLinkProps) {
+export default function TransitionLink({
+  href,
+  onClick,
+  replace,
+  className,
+  ...rest
+}: TransitionLinkProps) {
   const pathname = usePathname()
   const { startRouteTransition, isTransitioning, hasTransitionProvider } = useRouteTransition()
   const [hrefPath, hrefSuffix] = typeof href === 'string' ? splitHref(href) : ['', '']
   const normalizedHref =
-    typeof href === 'string' && hrefPath.startsWith('/') && hrefPath !== '/' && !hrefPath.endsWith('/')
+    typeof href === 'string' &&
+    hrefPath.startsWith('/') &&
+    hrefPath !== '/' &&
+    !hrefPath.endsWith('/')
       ? `${hrefPath}/${hrefSuffix}`
       : href
 
@@ -51,7 +62,12 @@ export default function TransitionLink({ href, onClick, replace, ...rest }: Tran
       return
     }
 
-    if (normalizePathname(pathname) === normalizePathname(typeof normalizedHref === 'string' ? splitHref(normalizedHref)[0] : normalizedHref)) {
+    if (
+      normalizePathname(pathname) ===
+      normalizePathname(
+        typeof normalizedHref === 'string' ? splitHref(normalizedHref)[0] : normalizedHref
+      )
+    ) {
       return
     }
 
@@ -59,5 +75,13 @@ export default function TransitionLink({ href, onClick, replace, ...rest }: Tran
     startRouteTransition(normalizedHref, { mode: replace ? 'replace' : 'push' })
   }
 
-  return <Link href={normalizedHref} onClick={handleClick} replace={replace} {...rest} />
+  return (
+    <Link
+      href={normalizedHref}
+      onClick={handleClick}
+      replace={replace}
+      {...rest}
+      className={cn(FOCUS_RING, className)}
+    />
+  )
 }

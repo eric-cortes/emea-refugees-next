@@ -1,0 +1,15 @@
+node_modules
+.next
+dist
+build
+out
+.turbo
+.vercel
+next-env.d.ts
+coverage
+playwright-report
+test-results
+*.log
+pnpm-lock.yaml
+scripts/check-tailwind.mjs
+docs/app-overview.html

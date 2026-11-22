@@ -1,4 +1,12 @@
-export type CauseKey = 'vehicle' | 'drowning' | 'harsh' | 'violence' | 'unknown' | 'accident' | 'sickness' | 'drowningHarsh'
+export type CauseKey =
+  | 'vehicle'
+  | 'drowning'
+  | 'harsh'
+  | 'violence'
+  | 'unknown'
+  | 'accident'
+  | 'sickness'
+  | 'drowningHarsh'
 
 export interface RouteCauses {
   key: 'westernBalkans' | 'turkiyeLand'

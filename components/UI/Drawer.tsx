@@ -1,101 +1,65 @@
 'use client'
 
-import { useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useRef, type ReactNode } from 'react'
+import { Dialog } from '@base-ui/react/dialog'
 import { RxCross2 } from 'react-icons/rx'
+import { cn } from '@/lib/cn'
 import IconButton from './IconButton'
 
-export interface DrawerProps {
+export interface DrawerProps extends Omit<Dialog.Popup.Props, 'title' | 'children'> {
   open: boolean
   title: string
-  titleId: string
   closeLabel: string
   onClose: () => void
   onBeforeClose?: () => void
   children: ReactNode
 }
 
-const FOCUSABLE = 'button, [href], video[controls], [tabindex]:not([tabindex="-1"])'
-
-export default function Drawer({ open, title, titleId, closeLabel, onClose, onBeforeClose, children }: DrawerProps) {
-  const reduceMotion = useReducedMotion()
-  const panelRef = useRef<HTMLElement>(null)
+export default function Drawer({
+  open,
+  title,
+  closeLabel,
+  onClose,
+  onBeforeClose,
+  children,
+  className,
+  ...props
+}: DrawerProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
 
-  const close = () => {
-    onBeforeClose?.()
-    onClose()
-  }
-
-  useEffect(() => {
-    if (!open) return
-    closeRef.current?.focus()
-    const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onBeforeClose?.()
-        onClose()
-      }
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open, onClose, onBeforeClose])
-
-  const trapFocus = (event: KeyboardEvent<HTMLElement>) => {
-    if (event.key !== 'Tab' || !panelRef.current) return
-    const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE))
-    if (items.length === 0) return
-    const first = items[0]
-    const last = items[items.length - 1]
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault()
-      last.focus()
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault()
-      first.focus()
-    }
-  }
-
-  const duration = reduceMotion ? 0 : 0.35
-
   return (
-    <AnimatePresence>
-      {open && (
-        <>
-          <motion.div
-            key="overlay"
-            aria-hidden
-            className="fixed inset-0 z-[61] bg-black/60"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration }}
-            onClick={close}
-          />
-          <motion.aside
-            key="panel"
-            ref={panelRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            className="fixed top-4 bottom-4 left-4 right-4 z-[62] overflow-y-auto rounded-2xl bg-[#1b1f22] p-6 text-white md:right-auto md:w-2/5"
-            initial={{ x: reduceMotion ? 0 : '-120%', opacity: reduceMotion ? 0 : 1 }}
-            animate={{ x: 0, opacity: 1 }}
-            exit={{ x: reduceMotion ? 0 : '-120%', opacity: reduceMotion ? 0 : 1 }}
-            transition={{ duration, ease: 'easeOut' }}
-            onKeyDown={trapFocus}
-          >
-            <div className="mb-6 flex items-center justify-between">
-              <h2 id={titleId} className="text-2xl font-semibold">
-                {title}
-              </h2>
-              <IconButton ref={closeRef} variant="ghost" onClick={close} aria-label={closeLabel}>
-                <RxCross2 size={24} aria-hidden />
-              </IconButton>
-            </div>
-            {children}
-          </motion.aside>
-        </>
-      )}
-    </AnimatePresence>
+    <Dialog.Root
+      open={open}
+      onOpenChange={next => {
+        if (!next) {
+          onBeforeClose?.()
+          onClose()
+        }
+      }}
+    >
+      <Dialog.Portal>
+        <Dialog.Backdrop className="fixed inset-0 z-61 bg-black/60 motion-safe:transition-opacity data-starting-style:opacity-0 data-ending-style:opacity-0" />
+        <Dialog.Popup
+          initialFocus={closeRef}
+          {...props}
+          className={state =>
+            cn(
+              'fixed top-4 bottom-4 left-4 right-4 z-62 overflow-y-auto rounded-2xl bg-surface-raised p-6 text-ink md:right-auto md:w-2/5 motion-safe:transition-transform motion-safe:duration-350 motion-safe:data-starting-style:-translate-x-full motion-safe:data-ending-style:-translate-x-full',
+              typeof className === 'function' ? className(state) : className
+            )
+          }
+        >
+          <div className="mb-6 flex items-center justify-between">
+            <Dialog.Title className="text-2xl font-semibold">{title}</Dialog.Title>
+            <Dialog.Close
+              render={<IconButton ref={closeRef} variant="ghost" aria-label={closeLabel} />}
+            >
+              <RxCross2 size={24} aria-hidden />
+            </Dialog.Close>
+          </div>
+          {children}
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }

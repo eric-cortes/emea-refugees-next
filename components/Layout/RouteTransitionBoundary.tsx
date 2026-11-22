@@ -1,12 +1,19 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useTransition } from 'react'
-import { animate } from 'framer-motion'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useTransition,
+} from 'react'
+import { animate, useReducedMotion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { usePathname, useRouter } from '@/i18n/navigation'
 import { normalizePathname } from '@/utils/normalize-pathname'
-import { usePrefersReducedMotion } from '@/utils/use-prefers-reduced-motion'
 
 type TransitionMode = 'push' | 'replace'
 
@@ -45,7 +52,7 @@ type RouteTransitionBoundaryProps = {
 export default function RouteTransitionBoundary({ children }: RouteTransitionBoundaryProps) {
   const router = useRouter()
   const pathname = usePathname()
-  const prefersReducedMotion = usePrefersReducedMotion()
+  const prefersReducedMotion = useReducedMotion() ?? false
   const t = useTranslations('common')
   const [isPending, startTransition] = useTransition()
   const pageRef = useRef<HTMLDivElement>(null)
@@ -88,22 +95,33 @@ export default function RouteTransitionBoundary({ children }: RouteTransitionBou
     }
 
     fade.current?.stop()
+    // Approved exception: Motion writes page-wide opacity without remounting children.
     element.style.opacity = '0'
-    const controls = animate(element, { opacity: 1 }, { duration: FADE_IN_SECONDS, ease: 'easeOut' })
+    const controls = animate(
+      element,
+      { opacity: 1 },
+      { duration: FADE_IN_SECONDS, ease: 'easeOut' }
+    )
     fade.current = controls
     controls.then(() => {
       if (fade.current === controls) element.style.opacity = ''
     })
   }, [normalizedPathname, prefersReducedMotion])
 
-  const contextValue = useMemo<RouteTransitionContextValue>(
-    () => ({
-      startRouteTransition,
-      isTransitioning: isPending,
-      hasTransitionProvider: true,
-    }),
-    [isPending, startRouteTransition]
-  )
+  useEffect(() => {
+    if (!prefersReducedMotion) return
+    fade.current?.stop()
+    fade.current = null
+    if (pageRef.current) pageRef.current.style.opacity = ''
+  }, [prefersReducedMotion])
+
+  useEffect(() => () => fade.current?.stop(), [])
+
+  const contextValue: RouteTransitionContextValue = {
+    startRouteTransition,
+    isTransitioning: isPending,
+    hasTransitionProvider: true,
+  }
 
   return (
     <RouteTransitionContext.Provider value={contextValue}>

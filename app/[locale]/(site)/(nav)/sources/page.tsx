@@ -1,5 +1,6 @@
+import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { ContentPage, ExternalLink, SectionHeading } from '@/components/UI'
 import { SOURCE_GROUPS } from '@/constants/sources'
 import { isLocale, routing } from '@/i18n/routing'
@@ -22,22 +23,26 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SourcesPage({ params }: Props) {
   const { locale } = await params
-  setRequestLocale(locale)
+  if (!isLocale(locale)) notFound()
   const t = await getTranslations('sources')
   const tc = await getTranslations('common')
 
   return (
     <ContentPage>
-      <h1 className="text-white">{t('title')}</h1>
+      <h1 className="font-normal text-ink">{t('title')}</h1>
       <p>{t('intro')}</p>
       {SOURCE_GROUPS.map(group => (
         <section key={group.key}>
-          <SectionHeading className="text-white">{t(`groups.${group.key}`)}</SectionHeading>
+          <SectionHeading className="text-ink">{t(`groups.${group.key}`)}</SectionHeading>
           <ul className="list-disc space-y-2 pl-5">
             {group.items.map(item => (
               <li key={item.url}>
-                <ExternalLink href={item.url} newTabLabel={tc('opensInNewTab')} className="text-teal">
-                  {item.title}
+                <ExternalLink
+                  href={item.url}
+                  newTabLabel={tc('opensInNewTab')}
+                  className="text-action"
+                >
+                  {t(`titles.${item.id}`)}
                 </ExternalLink>
               </li>
             ))}

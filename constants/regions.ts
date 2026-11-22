@@ -1,3 +1,4 @@
+import type { CitySlug, PoiId, RegionId } from '@/lib/message-keys'
 import type { PhotoCredit } from '@/constants/cities'
 
 export interface PoiImage {
@@ -8,7 +9,7 @@ export interface PoiImage {
 }
 
 export interface RegionPoi {
-  id: string
+  id: PoiId
   lat: number
   lng: number
   cx: number
@@ -17,7 +18,7 @@ export interface RegionPoi {
 }
 
 export interface Region {
-  id: string
+  id: RegionId
   heightmap: string
   width: number
   height: number
@@ -30,7 +31,7 @@ export interface Region {
   elevationScale: number
   exaggeration: number
   slabThickness: number
-  marker: string
+  marker: CitySlug
   pois?: RegionPoi[]
 }
 
@@ -78,10 +79,11 @@ export const REGIONS: Region[] = [
           width: 1280,
           height: 853,
           credit: {
-            author: 'Vasilii Martynov',
-            license: 'CC0',
+            authorKey: 'vasiliiMartynov',
+            licenseKey: 'license6',
             licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
-            source: 'https://commons.wikimedia.org/wiki/File:Drina_river_as_the_boundary_between_Serbia_(left)_and_Bosnia_and_Herzegovina_(right).jpg',
+            source:
+              'https://commons.wikimedia.org/wiki/File:Drina_river_as_the_boundary_between_Serbia_(left)_and_Bosnia_and_Herzegovina_(right).jpg',
           },
         },
       },

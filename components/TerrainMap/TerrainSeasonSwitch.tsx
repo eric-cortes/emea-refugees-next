@@ -13,7 +13,10 @@ const CHOICES: readonly (Season | null)[] = [null, ...SEASONS]
 
 export default function TerrainSeasonSwitch({ season, onChange }: Props) {
   const t = useTranslations('mapTest.season')
-  const options: SegmentedSwitchOption<Season | 'elevation'>[] = CHOICES.map(choice => ({ value: choice ?? 'elevation', label: t(choice ?? 'elevation') }))
+  const options: SegmentedSwitchOption<Season | 'elevation'>[] = CHOICES.map(choice => ({
+    value: choice ?? 'elevation',
+    label: t(choice ?? 'elevation'),
+  }))
 
   return (
     <SegmentedSwitch

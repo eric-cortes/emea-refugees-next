@@ -1,5 +1,6 @@
+import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 import { ContentPage, SectionHeading } from '@/components/UI'
 import { isLocale, routing } from '@/i18n/routing'
 import { buildPageMetadata } from '@/utils/seo'
@@ -23,14 +24,14 @@ const CREDIT_KEYS = ['elevation', 'europe', 'srtm', 'etopo', 'borders'] as const
 
 export default async function ImpressumPage({ params }: Props) {
   const { locale } = await params
-  setRequestLocale(locale)
+  if (!isLocale(locale)) notFound()
   const t = await getTranslations('impressum')
 
   return (
     <ContentPage>
-      <h1 className="text-white">{t('title')}</h1>
+      <h1 className="font-normal text-ink">{t('title')}</h1>
       <section id="credits" className="scroll-mt-8">
-        <SectionHeading className="text-white">{t('credits.title')}</SectionHeading>
+        <SectionHeading className="text-ink">{t('credits.title')}</SectionHeading>
         <ul className="list-disc space-y-2 pl-5">
           {CREDIT_KEYS.map(key => (
             <li key={key}>{t(`credits.${key}`)}</li>

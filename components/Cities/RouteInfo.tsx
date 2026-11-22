@@ -1,50 +1,33 @@
 'use client'
 
-import CountUp from 'react-countup'
-import { useLocale, useTranslations } from 'next-intl'
+import CountUp from '@/components/Map/CountUp'
+import { useTranslations } from 'next-intl'
+import type { PageSlug } from '@/lib/message-keys'
 import type { CityStat } from '@/constants/cities'
-import { usePrefersReducedMotion } from '@/utils/use-prefers-reduced-motion'
 
 interface RouteInfoProps {
-  slug: string
+  slug: PageSlug
   stat: CityStat
 }
 
 export default function RouteInfo({ slug, stat }: RouteInfoProps) {
-  const t = useTranslations(`cities.${slug}.stat`)
+  const t = useTranslations('cities')
+  const statKey = <Key extends 'prefix' | 'suffix' | 'label' | 'source'>(key: Key) =>
+    `${slug}.stat.${key}` as Extract<Parameters<typeof t>[0], `${PageSlug}.stat.${Key}`>
   const tRoot = useTranslations('cities')
-  const locale = useLocale()
-  const german = locale === 'de'
-  const reduceMotion = usePrefersReducedMotion()
-  const decimals = stat.decimals ?? 0
-  const finalValue = new Intl.NumberFormat(german ? 'de-DE' : 'en-US', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  }).format(stat.value)
 
   return (
-    <div className="pointer-events-none absolute bottom-8 md:bottom-4 left-1/2 z-3 flex w-[calc(100%-2rem)] max-w-[18rem] -translate-x-1/2 flex-col items-center text-center [overflow-wrap:anywhere] rounded-2xl bg-black/50 px-4 py-3">
-      <p className="m-0 text-[1.25rem] font-semibold">
-        {t.has('prefix') && t('prefix')}
-        <span aria-hidden="true">
-          {reduceMotion ? (
-            finalValue
-          ) : (
-            <CountUp
-              delay={1}
-              end={stat.value}
-              decimals={decimals}
-              separator={german ? '.' : ','}
-              decimal={german ? ',' : '.'}
-            />
-          )}
-        </span>
-        <span className="sr-only">{finalValue}</span>
-        {t.has('suffix') && t('suffix')}
+    <div className="pointer-events-none absolute bottom-8 md:bottom-4 left-1/2 z-3 flex w-[calc(100%-2rem)] max-w-72 -translate-x-1/2 flex-col items-center text-center wrap-anywhere rounded-2xl bg-black/50 px-4 py-3">
+      <p className="m-0 text-xl font-semibold">
+        {t.has(statKey('prefix')) && t(statKey('prefix'))}
+        <CountUp value={stat.value} decimals={stat.decimals ?? 0} delay={1000} />
+        {t.has(statKey('suffix')) && t(statKey('suffix'))}
       </p>
-      <p className="m-0 text-[0.7rem] tracking-[0.1em] uppercase opacity-80">{t('label')}</p>
-      <p className="m-0 mt-1 text-[0.65rem] opacity-60">
-        {tRoot('statSourcePrefix')} {t('source')}
+      <p className="m-0 text-stat-label tracking-label uppercase opacity-80">
+        {t(statKey('label'))}
+      </p>
+      <p className="m-0 mt-1 text-stat-source opacity-60">
+        {tRoot('statSourcePrefix')} {t(statKey('source'))}
       </p>
     </div>
   )

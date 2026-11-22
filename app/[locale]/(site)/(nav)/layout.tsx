@@ -1,5 +1,6 @@
+import { isLocale } from '@/i18n/routing'
+import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
-import { setRequestLocale } from 'next-intl/server'
 import { Sidebar } from '@/components/Layout'
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
 
 export default async function NavLayout({ children, params }: Props) {
   const { locale } = await params
-  setRequestLocale(locale)
+  if (!isLocale(locale)) notFound()
 
   return (
     <>

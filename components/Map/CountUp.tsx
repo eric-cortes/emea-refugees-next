@@ -1,74 +1,68 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
+import {
+  animate,
+  easeOut,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from 'motion/react'
 import { useFormatter } from 'next-intl'
-import { usePrefersReducedMotion } from '@/utils/use-prefers-reduced-motion'
-
-const DURATION = 1200
-
-function easeOutCubic(t: number) {
-  return 1 - Math.pow(1 - t, 3)
-}
 
 interface CountUpProps {
   value: number
   delay?: number
+  duration?: number
+  decimals?: number
 }
 
-export default function CountUp({ value, delay = 0 }: CountUpProps) {
+export default function CountUp({ value, delay = 0, duration = 1.2, decimals = 0 }: CountUpProps) {
   const format = useFormatter()
-  const reducedMotion = usePrefersReducedMotion()
+  const reducedMotion = useReducedMotion() ?? false
   const ref = useRef<HTMLSpanElement>(null)
-  const [current, setCurrent] = useState(0)
+  const inView = useInView(ref, { once: true, amount: 0.2 })
+  const started = useRef(false)
+  const current = useMotionValue(value)
+  const number = (amount: number) =>
+    format.number(amount, {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })
+
+  const display = useTransform(current, number)
 
   useEffect(() => {
     if (reducedMotion) {
+      started.current = true
+      current.set(value)
       return
     }
-    const element = ref.current
-    if (!element) {
+    if (!inView) {
+      if (!started.current) current.set(0)
       return
     }
-
-    let timeout: ReturnType<typeof setTimeout> | undefined
-    let frame = 0
-
-    const run = () => {
-      const start = performance.now()
-      const tick = (now: number) => {
-        const progress = Math.min((now - start) / DURATION, 1)
-        setCurrent(Math.round(value * easeOutCubic(progress)))
-        if (progress < 1) {
-          frame = requestAnimationFrame(tick)
-        }
-      }
-      frame = requestAnimationFrame(tick)
-    }
-
-    const observer = new IntersectionObserver(
-      entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          observer.disconnect()
-          timeout = setTimeout(run, delay)
-        }
-      },
-      { threshold: 0.2 }
-    )
-    observer.observe(element)
-
+    if (started.current) return
+    started.current = true
+    const controls = animate(0, value, {
+      duration,
+      delay: delay / 1000,
+      ease: easeOut,
+      onUpdate: amount => current.set(amount),
+      onComplete: () => current.set(value),
+    })
     return () => {
-      observer.disconnect()
-      if (timeout !== undefined) {
-        clearTimeout(timeout)
-      }
-      cancelAnimationFrame(frame)
+      controls.stop()
+      started.current = false
     }
-  }, [reducedMotion, value, delay])
+  }, [inView, reducedMotion, value, delay, duration, current])
 
   return (
     <span ref={ref} className="tabular-nums">
-      <span className="sr-only">{format.number(value)}</span>
-      <span aria-hidden="true">{format.number(reducedMotion ? value : current)}</span>
+      <span className="sr-only">{number(value)}</span>
+      <motion.span aria-hidden="true">{display}</motion.span>
     </span>
   )
 }

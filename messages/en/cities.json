@@ -65,7 +65,8 @@
       "suffix": " million",
       "label": "People who asked for asylum in Europe, 2015",
       "source": "Border Violence Monitoring Network"
-    }
+    },
+    "years": "2015–2016"
   },
   "vienna": {
     "country": "Austria",
@@ -105,7 +106,8 @@
       "suffix": " days",
       "label": "From the Greek islands to Vienna through the 2015 corridor",
       "source": "Border Violence Monitoring Network"
-    }
+    },
+    "years": "2015–2016"
   },
   "sarajevo": {
     "country": "Bosnia and Herzegovina",
@@ -148,7 +150,8 @@
     "stat": {
       "label": "Recorded pushbacks from Croatia into Bosnia, 2025",
       "source": "Mixed Migration Centre, 2026, p. 12"
-    }
+    },
+    "years": "2024–2026"
   },
   "bihac": {
     "country": "Bosnia and Herzegovina",
@@ -195,7 +198,8 @@
     "stat": {
       "label": "Pushback reports for Bosnia, 2019 (estimate, Centre for Peace Studies)",
       "source": "VICE, 16 March 2020"
-    }
+    },
+    "years": "2017–2025"
   },
   "athen": {
     "country": "Greece",
@@ -240,7 +244,8 @@
       "prefix": "~",
       "label": "People stuck in countries along the route after the borders closed, March 2016",
       "source": "Border Violence Monitoring Network"
-    }
+    },
+    "years": "2015–2016"
   },
   "lesbos": {
     "country": "Greece",
@@ -270,7 +275,8 @@
     "stat": {
       "label": "Dead and missing on the Eastern Mediterranean route, 2015",
       "source": "IOM Missing Migrants Project"
-    }
+    },
+    "years": "2015–2020"
   },
   "meta": {
     "descriptionSuffix": "Part of the journey from Lesbos to Berlin."
@@ -280,8 +286,10 @@
   "chapterNav": {
     "label": "Chapters",
     "previous": "Previous chapter: {city}",
-    "next": "Next chapter: {city}"
+    "next": "Next chapter: {city}",
+    "progress": "{current} / {total}"
   },
   "footnoteLabel": "Source {number}",
-  "footnotesTitle": "Sources"
+  "footnotesTitle": "Sources",
+  "articleContext": "{country} · {years}"
 }

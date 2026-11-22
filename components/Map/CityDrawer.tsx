@@ -1,10 +1,13 @@
 'use client'
 
+import { FOCUS_RING } from '@/components/UI/focus-ring'
+import { cn } from '@/lib/cn'
 import Image from 'next/image'
 import { useCallback, useRef } from 'react'
 import { useTranslations } from 'next-intl'
+import { isStoryId } from '@/lib/message-keys'
 import type { PoiImage } from '@/constants/regions'
-import { Drawer, PhotoCredit } from '@/components/UI'
+import { Drawer, PhotoCredit, type DrawerProps } from '@/components/UI'
 
 interface CityDrawerProps {
   citySlug: string | null
@@ -13,9 +16,18 @@ interface CityDrawerProps {
   image?: PoiImage
   imageAlt?: string
   onClose: () => void
+  finalFocus?: DrawerProps['finalFocus']
 }
 
-export default function CityDrawer({ citySlug, title, videoSrc, image, imageAlt, onClose }: CityDrawerProps) {
+export default function CityDrawer({
+  citySlug,
+  title,
+  videoSrc,
+  image,
+  imageAlt,
+  onClose,
+  finalFocus,
+}: CityDrawerProps) {
   const t = useTranslations('map.drawer')
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -27,10 +39,10 @@ export default function CityDrawer({ citySlug, title, videoSrc, image, imageAlt,
     <Drawer
       open={citySlug !== null}
       title={title}
-      titleId="city-drawer-title"
       closeLabel={t('close')}
       onClose={onClose}
       onBeforeClose={pauseVideo}
+      finalFocus={finalFocus}
     >
       {videoSrc && (
         <video
@@ -38,7 +50,7 @@ export default function CityDrawer({ citySlug, title, videoSrc, image, imageAlt,
           controls
           playsInline
           preload="none"
-          className="h-[60dvh] w-full bg-black object-cover"
+          className={cn(FOCUS_RING, 'h-[60dvh] w-full bg-black object-cover')}
           src={videoSrc}
         />
       )}
@@ -50,7 +62,7 @@ export default function CityDrawer({ citySlug, title, videoSrc, image, imageAlt,
             width={image.width}
             height={image.height}
             sizes="(min-width: 768px) 40vw, 100vw"
-            className="block aspect-[3/2] h-auto w-full rounded-md object-cover"
+            className="block aspect-3/2 h-auto w-full rounded-md object-cover"
           />
           {image.credit && (
             <figcaption>
@@ -59,7 +71,7 @@ export default function CityDrawer({ citySlug, title, videoSrc, image, imageAlt,
           )}
         </figure>
       )}
-      {citySlug && t.has(`stories.${citySlug}.text`) && (
+      {isStoryId(citySlug) && t.has(`stories.${citySlug}.text`) && (
         <>
           <p className="mt-6 leading-snug text-white/80">{t(`stories.${citySlug}.text`)}</p>
           <p className="mt-4 text-sm text-white/50">

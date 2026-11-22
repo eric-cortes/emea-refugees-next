@@ -15,7 +15,8 @@
   "reset": "Reset view",
   "rotateHint": "Drag to rotate",
   "legend": {
-    "title": "Elevation"
+    "title": "Elevation",
+    "metres": "{value}{suffix} m"
   },
   "season": {
     "label": "Map colouring",
@@ -30,15 +31,17 @@
       "summer": "Summer (Jun–Aug)",
       "autumn": "Autumn (Sep–Nov)"
     },
-    "legendTitle": "Usual temperature",
-    "lapseNote": "{value} °C per 1,000 m height"
+    "legendTitle": "Usual temperature\n{season}",
+    "lapseNote": "{value} °C per 1,000 m height",
+    "temperature": "{value} °C"
   },
   "compass": {
     "label": "North",
     "north": "N"
   },
   "scale": {
-    "label": "Scale at map centre"
+    "label": "Scale at map centre",
+    "unit": " km"
   },
   "status": {
     "loading": "Loading terrain",

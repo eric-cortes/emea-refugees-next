@@ -1,7 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
-import type { MapAspect } from './use-map-aspect'
+import { animate } from 'motion/react'
+import type { MapAspect } from './useMapAspect'
 
 export interface MapView {
   x: number
@@ -11,6 +12,7 @@ export interface MapView {
 
 interface Options {
   container: RefObject<HTMLDivElement | null>
+  svgRef: RefObject<SVGSVGElement | null>
   start: MapView
   baseWidth: number
   baseHeight: number
@@ -33,19 +35,33 @@ const DOT_RADIUS_PX = 4
 export function viewBoxFor(view: MapView, baseWidth: number, baseHeight: number) {
   const width = baseWidth / view.zoom
   const height = baseHeight / view.zoom
-  return [view.x - width / 2, view.y - height / 2, width, height].map(value => Math.round(value * 100) / 100).join(' ')
+  return [view.x - width / 2, view.y - height / 2, width, height]
+    .map(value => Math.round(value * 100) / 100)
+    .join(' ')
 }
 
 const clampValue = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value))
 
-const sameView = (a: MapView, b: MapView) => Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01 && Math.abs(a.zoom - b.zoom) < 0.0001
+const sameView = (a: MapView, b: MapView) =>
+  Math.abs(a.x - b.x) < 0.01 && Math.abs(a.y - b.y) < 0.01 && Math.abs(a.zoom - b.zoom) < 0.0001
 
-export function useMapView({ container, start, baseWidth, baseHeight, aspect, reducedMotion, onFrame }: Options) {
+export function useMapView({
+  container,
+  svgRef,
+  start,
+  baseWidth,
+  baseHeight,
+  aspect,
+  reducedMotion,
+  onFrame,
+}: Options) {
   const [moved, setMoved] = useState(false)
   const [dragging, setDragging] = useState(false)
   const view = useRef<MapView>(start)
   const frame = useRef(0)
-  const animation = useRef(0)
+  const animation = useRef<{ stop: () => void } | null>(null)
+  const snapResetRef = useRef<() => void>(() => undefined)
+  const reducedMotionRef = useRef(reducedMotion)
   const resetRef = useRef<() => void>(() => undefined)
   const onFrameRef = useRef(onFrame)
 
@@ -55,7 +71,7 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
 
   useEffect(() => {
     const root = container.current
-    const svg = root?.querySelector<SVGSVGElement>(':scope > svg')
+    const svg = svgRef.current
     if (!root || !svg) return
 
     const size = () => {
@@ -63,7 +79,10 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
       return { width: rect.width, height: rect.height, left: rect.left, top: rect.top }
     }
 
-    const fit = (width: number, height: number) => (aspect === 'xMidYMid slice' ? Math.max(width / baseWidth, height / baseHeight) : Math.min(width / baseWidth, height / baseHeight))
+    const fit = (width: number, height: number) =>
+      aspect === 'xMidYMid slice'
+        ? Math.max(width / baseWidth, height / baseHeight)
+        : Math.min(width / baseWidth, height / baseHeight)
 
     const clamp = (next: MapView): MapView => ({
       zoom: next.zoom,
@@ -76,7 +95,9 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
     const logView = () => {
       if (process.env.NODE_ENV === 'production') return
       const { x, y, zoom } = view.current
-      console.log(`const MAP_CENTER = { x: ${Math.round(x)}, y: ${Math.round(y)} }\nconst MAP_ZOOM = ${zoom.toFixed(2)}`)
+      console.log(
+        `const MAP_CENTER = { x: ${Math.round(x)}, y: ${Math.round(y)} }\nconst MAP_ZOOM = ${zoom.toFixed(2)}`
+      )
     }
 
     const logViewSoon = () => {
@@ -87,11 +108,16 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
     const syncDotRadius = () => {
       const { width, height } = size()
       if (!width || !height) return
-      svg.style.setProperty('--dot-r', String(DOT_RADIUS_PX / (view.current.zoom * fit(width, height))))
+      // Approved exception: frame-rate pan/zoom writes --dot-r without React re-renders.
+      svg.style.setProperty(
+        '--dot-r',
+        String(DOT_RADIUS_PX / (view.current.zoom * fit(width, height)))
+      )
     }
 
     const apply = () => {
       frame.current = 0
+      // Approved exception: frame-rate pan/zoom writes viewBox without React re-renders.
       svg.setAttribute('viewBox', viewBoxFor(view.current, baseWidth, baseHeight))
       syncDotRadius()
       onFrameRef.current()
@@ -103,33 +129,35 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
     }
 
     const stopAnimation = () => {
-      cancelAnimationFrame(animation.current)
-      animation.current = 0
+      animation.current?.stop()
+      animation.current = null
     }
 
     const reset = () => {
       stopAnimation()
-      if (reducedMotion) {
+      if (reducedMotionRef.current) {
         view.current = start
         schedule()
         logView()
         return
       }
       const from = view.current
-      const begin = performance.now()
-      const step = (now: number) => {
-        const progress = Math.min(1, (now - begin) / RESET_MS)
-        const eased = 1 - Math.pow(1 - progress, 3)
-        view.current = {
-          x: from.x + (start.x - from.x) * eased,
-          y: from.y + (start.y - from.y) * eased,
-          zoom: from.zoom + (start.zoom - from.zoom) * eased,
-        }
-        schedule()
-        animation.current = progress < 1 ? requestAnimationFrame(step) : 0
-        if (progress === 1) logView()
-      }
-      animation.current = requestAnimationFrame(step)
+      animation.current = animate(0, 1, {
+        duration: RESET_MS / 1000,
+        ease: 'easeOut',
+        onUpdate: progress => {
+          view.current = {
+            x: from.x + (start.x - from.x) * progress,
+            y: from.y + (start.y - from.y) * progress,
+            zoom: from.zoom + (start.zoom - from.zoom) * progress,
+          }
+          schedule()
+        },
+        onComplete: () => {
+          animation.current = null
+          logView()
+        },
+      })
     }
 
     const inMapLayer = (target: EventTarget | null) => {
@@ -156,7 +184,11 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
       }
       const { width, height } = size()
       const scale = drag.origin.zoom * fit(width, height)
-      view.current = clamp({ zoom: drag.origin.zoom, x: drag.origin.x - dx / scale, y: drag.origin.y - dy / (scale * Y_STRETCH) })
+      view.current = clamp({
+        zoom: drag.origin.zoom,
+        x: drag.origin.x - dx / scale,
+        y: drag.origin.y - dy / (scale * Y_STRETCH),
+      })
       schedule()
     }
 
@@ -177,8 +209,15 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
     }
 
     const onDown = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || event.button !== 0 || drag || !inMapLayer(event.target)) return
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, origin: view.current, active: false }
+      if (event.pointerType !== 'mouse' || event.button !== 0 || drag || !inMapLayer(event.target))
+        return
+      drag = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        origin: view.current,
+        active: false,
+      }
       window.addEventListener('pointermove', onMove)
       window.addEventListener('pointerup', onEnd)
       window.addEventListener('pointercancel', onEnd)
@@ -209,7 +248,7 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
               zoom,
               x: current.x + offsetX / before - offsetX / after,
               y: current.y + offsetY / (before * Y_STRETCH) - offsetY / (after * Y_STRETCH),
-            },
+            }
       )
       schedule()
     }
@@ -221,7 +260,16 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
       schedule()
     }
 
+    snapResetRef.current = () => {
+      if (!animation.current) return
+      stopAnimation()
+      view.current = start
+      schedule()
+    }
     resetRef.current = reset
+
+    // Approved exception: root/window pointer, wheel and resize listeners support frame-rate pan/zoom;
+    // non-passive wheel blocks browser zoom and window pointers track drags outside. All are cleaned up below.
 
     root.addEventListener('pointerdown', onDown)
     root.addEventListener('wheel', onWheel, { passive: false })
@@ -232,6 +280,7 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
     schedule()
 
     return () => {
+      window.removeEventListener('click', swallowClick, true)
       root.removeEventListener('pointerdown', onDown)
       root.removeEventListener('wheel', onWheel)
       root.removeEventListener('dragstart', onDragStart)
@@ -244,7 +293,12 @@ export function useMapView({ container, start, baseWidth, baseHeight, aspect, re
       clearTimeout(logTimer)
       stopAnimation()
     }
-  }, [container, start, baseWidth, baseHeight, aspect, reducedMotion])
+  }, [container, svgRef, start, baseWidth, baseHeight, aspect])
+
+  useEffect(() => {
+    reducedMotionRef.current = reducedMotion
+    if (reducedMotion) snapResetRef.current()
+  }, [reducedMotion])
 
   const resetView = useCallback(() => resetRef.current(), [])
 

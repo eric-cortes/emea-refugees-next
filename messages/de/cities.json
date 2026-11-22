@@ -65,7 +65,8 @@
       "suffix": " Mio.",
       "label": "Asylsuchende in Europa, 2015",
       "source": "Border Violence Monitoring Network"
-    }
+    },
+    "years": "2015–2016"
   },
   "vienna": {
     "country": "Österreich",
@@ -105,7 +106,8 @@
       "suffix": " Tage",
       "label": "Von den griechischen Inseln bis Wien über den Korridor 2015",
       "source": "Border Violence Monitoring Network"
-    }
+    },
+    "years": "2015–2016"
   },
   "sarajevo": {
     "country": "Bosnien und Herzegowina",
@@ -148,7 +150,8 @@
     "stat": {
       "label": "Erfasste Pushbacks aus Kroatien nach Bosnien, 2025",
       "source": "Mixed Migration Centre, 2026, S. 12"
-    }
+    },
+    "years": "2024–2026"
   },
   "bihac": {
     "country": "Bosnien und Herzegowina",
@@ -195,7 +198,8 @@
     "stat": {
       "label": "Pushback-Berichte für Bosnien, 2019 (Schätzung, Centre for Peace Studies)",
       "source": "VICE, 16. März 2020"
-    }
+    },
+    "years": "2017–2025"
   },
   "athen": {
     "country": "Griechenland",
@@ -240,7 +244,8 @@
       "prefix": "~",
       "label": "Festsitzende Menschen entlang der Route nach den Grenzschließungen, März 2016",
       "source": "Border Violence Monitoring Network"
-    }
+    },
+    "years": "2015–2016"
   },
   "lesbos": {
     "country": "Griechenland",
@@ -270,7 +275,8 @@
     "stat": {
       "label": "Tote und Vermisste auf der östlichen Mittelmeerroute, 2015",
       "source": "IOM Missing Migrants Project"
-    }
+    },
+    "years": "2015–2020"
   },
   "meta": {
     "descriptionSuffix": "Teil der Reise von Lesbos nach Berlin."
@@ -280,8 +286,10 @@
   "chapterNav": {
     "label": "Kapitel",
     "previous": "Vorheriges Kapitel: {city}",
-    "next": "Nächstes Kapitel: {city}"
+    "next": "Nächstes Kapitel: {city}",
+    "progress": "{current} / {total}"
   },
   "footnoteLabel": "Quelle {number}",
-  "footnotesTitle": "Quellen"
+  "footnotesTitle": "Quellen",
+  "articleContext": "{country} · {years}"
 }

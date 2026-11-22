@@ -9,7 +9,10 @@ export interface HeightmapData {
   mask: Uint8Array
 }
 
-async function readBlob(response: Response, onProgress?: (fraction: number) => void): Promise<Blob> {
+async function readBlob(
+  response: Response,
+  onProgress?: (fraction: number) => void
+): Promise<Blob> {
   const total = Number(response.headers.get('Content-Length'))
   if (!response.body || !Number.isFinite(total) || total <= 0) {
     const blob = await response.blob()
@@ -30,18 +33,25 @@ async function readBlob(response: Response, onProgress?: (fraction: number) => v
   return new Blob(chunks, { type: response.headers.get('Content-Type') ?? '' })
 }
 
-export async function loadHeightmap(region: Region, onProgress?: (fraction: number) => void): Promise<HeightmapData> {
+export async function loadHeightmap(
+  region: Region,
+  onProgress?: (fraction: number) => void
+): Promise<HeightmapData> {
   const response = await fetch(region.heightmap)
   if (!response.ok) throw new Error(`Heightmap request failed: ${response.status}`)
 
   const blob = await readBlob(response, onProgress)
-  const bitmap = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+  const bitmap = await createImageBitmap(blob, {
+    colorSpaceConversion: 'none',
+    premultiplyAlpha: 'none',
+  })
   const { width, height } = bitmap
   if (width !== region.width || height !== region.height) {
     bitmap.close()
     throw new Error('Heightmap size does not match the region definition')
   }
 
+  // Approved exception: an offscreen canvas decodes image pixels; React has no image-data API.
   const canvas = document.createElement('canvas')
   canvas.width = width
   canvas.height = height

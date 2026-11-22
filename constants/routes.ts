@@ -1,9 +1,10 @@
+import type { CitySlug } from '@/lib/message-keys'
 import { getCity } from './cities'
 
 export type PeriodId = 'summer2015' | 'winter2015' | 'y2018' | 'y2025'
 
 export interface Waypoint {
-  slug: string
+  slug: CitySlug
   cx: number
   cy: number
   lat: number
@@ -36,12 +37,32 @@ export const WAYPOINTS: Waypoint[] = [
 export const PERIODS: Period[] = [
   {
     id: 'summer2015',
-    main: ['lesbos', 'athen', 'gevgelija', 'belgrade', 'roszke', 'budapest', 'vienna', 'munich', 'berlin'],
+    main: [
+      'lesbos',
+      'athen',
+      'gevgelija',
+      'belgrade',
+      'roszke',
+      'budapest',
+      'vienna',
+      'munich',
+      'berlin',
+    ],
     branches: [],
   },
   {
     id: 'winter2015',
-    main: ['lesbos', 'athen', 'gevgelija', 'belgrade', 'slavonski-brod', 'dobova', 'spielfeld', 'passau', 'berlin'],
+    main: [
+      'lesbos',
+      'athen',
+      'gevgelija',
+      'belgrade',
+      'slavonski-brod',
+      'dobova',
+      'spielfeld',
+      'passau',
+      'berlin',
+    ],
     branches: [],
   },
   {

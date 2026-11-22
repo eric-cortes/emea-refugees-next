@@ -31,7 +31,38 @@
   "opensInNewTab": "(öffnet in neuem Tab)",
   "photoCredit": {
     "label": "Foto:",
-    "publicDomain": "Gemeinfrei"
+    "publicDomain": "Gemeinfrei",
+    "authors": {
+      "martinLindner": "Martin Lindner",
+      "michaelMehnert": "Michael F. Mehnert",
+      "dronepicr": "dronepicr",
+      "mstyslavChernov": "Mstyslav Chernov",
+      "manfredWerner": "Manfred Werner (Tsui)",
+      "bundesheerFotos": "Bundesheer Fotos",
+      "julianNyca": "Julian Nyča",
+      "adamHarangozo": "Adam Harangozó",
+      "silverije": "Silverije",
+      "hasanZulic": "Hasan Zulic",
+      "milos14": "Milos14 at Serbian Wikipedia",
+      "cMessier": "C messier",
+      "filiSpa": "FiliSpa",
+      "heatherMurdock": "Heather Murdock/Voice of America",
+      "sorneguer": "Sorneguer",
+      "mstyslavChernovUnframe": "Mstyslav Chernov/Unframe",
+      "ggia": "Ggia",
+      "lBbe": "L-BBE",
+      "cathsign": "Cathsign",
+      "vasiliiMartynov": "Vasilii Martynov"
+    },
+    "licenses": {
+      "license1": "CC BY-SA 3.0",
+      "license2": "CC BY 2.0",
+      "license3": "CC BY-SA 4.0",
+      "license4": "CC BY-SA 2.0",
+      "license5": "CC BY 3.0",
+      "license6": "CC0"
+    },
+    "separator": " · "
   },
   "routeLoading": "Seite wird geladen…",
   "floatingTitle": "Die Verdrängten Flüchtlinge"

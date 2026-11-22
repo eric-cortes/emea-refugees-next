@@ -1,6 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import { Button } from '@/components/UI'
 
 export type TerrainStatusState = 'loading' | 'error' | 'unsupported' | 'lost'
 
@@ -28,10 +29,11 @@ export default function TerrainStatus({ state, progress = 0, onRetry }: Props) {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={value}
-            className="h-[3px] w-full overflow-hidden rounded-full bg-white/20"
+            className="h-0.75 w-full overflow-hidden rounded-full bg-white/20"
           >
             <div
-              className="h-full bg-teal transition-[width] duration-500 ease-in-out motion-reduce:transition-none"
+              className="h-full bg-brand motion-safe:transition-[width] motion-safe:duration-500 ease-in-out"
+              // Approved exception: runtime geometry/data value
               style={{ width: `${value}%` }}
             />
           </div>
@@ -44,13 +46,9 @@ export default function TerrainStatus({ state, progress = 0, onRetry }: Props) {
     <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-4 px-6 text-center text-white/80">
       <p role="alert">{t(state)}</p>
       {canRetry && (
-        <button
-          type="button"
-          onClick={onRetry}
-          className="cursor-pointer rounded-full border border-white/30 px-5 py-2 text-sm text-white hover:bg-white/10"
-        >
+        <Button variant="outline" size="md" onClick={onRetry}>
           {t(state === 'lost' ? 'reload' : 'retry')}
-        </button>
+        </Button>
       )}
     </div>
   )

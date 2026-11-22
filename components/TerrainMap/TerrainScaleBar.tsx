@@ -1,7 +1,8 @@
 'use client'
 
 import { useFormatter, useTranslations } from 'next-intl'
-import { Tooltip } from '@/components/UI'
+import { cn } from '@/lib/cn'
+import { HoverHint } from '@/components/UI'
 
 interface Props {
   kmPerPixel: number
@@ -35,7 +36,14 @@ export default function TerrainScaleBar({ kmPerPixel }: Props) {
       role="img"
       className="group pointer-events-auto relative w-44 rounded-2xl bg-black/70 p-3 text-xs text-white/80"
     >
-      <div className="relative h-8 transition-opacity" style={{ width, opacity: valid ? 1 : 0 }}>
+      {/* Approved exception: runtime geometry/data value */}
+      <div
+        className={cn(
+          'relative h-8 motion-safe:transition-opacity',
+          valid ? 'opacity-100' : 'opacity-0'
+        )}
+        style={{ width }}
+      >
         <div className="flex h-2 border border-white">
           {Array.from({ length: SEGMENTS }, (_, index) => (
             <div key={index} className={index % 2 === 0 ? 'flex-1 bg-white' : 'flex-1'} />
@@ -44,15 +52,17 @@ export default function TerrainScaleBar({ kmPerPixel }: Props) {
         {[0, 0.5, 1].map(fraction => (
           <span
             key={fraction}
-            className="absolute top-3 -translate-x-1/2 whitespace-nowrap leading-4"
-            style={{ left: `${fraction * 100}%` }}
+            className={cn(
+              'absolute top-3 -translate-x-1/2 whitespace-nowrap leading-4',
+              fraction === 0 ? 'left-0' : fraction === 0.5 ? 'left-1/2' : 'left-full'
+            )}
           >
             {number(length * fraction)}
-            {fraction === 1 ? ' km' : ''}
+            {fraction === 1 ? t('unit') : ''}
           </span>
         ))}
       </div>
-      <Tooltip label={t('label')} />
+      <HoverHint label={t('label')} />
     </div>
   )
 }

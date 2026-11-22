@@ -1,23 +1,41 @@
 'use client'
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, type ComponentRef, type RefObject } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  type ComponentRef,
+  type RefObject,
+} from 'react'
 import { invalidate, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
-import { MathUtils, Spherical, Vector3, type BufferAttribute, type Group, type Object3D, type PerspectiveCamera } from 'three'
+import {
+  MathUtils,
+  Spherical,
+  Vector3,
+  type BufferAttribute,
+  type Group,
+  type Object3D,
+  type PerspectiveCamera,
+} from 'three'
 import type { Region, RegionPoi } from '@/constants/regions'
 import { projectLaea } from '@/utils/laea'
-import { usePrefersReducedMotion } from '@/utils/use-prefers-reduced-motion'
+import { useReducedMotion } from 'motion/react'
 import { applyExaggeration, worldHeight, type TerrainGeometryData } from './build-terrain-geometry'
 import { regionScale } from './region-scale'
 import { sampleElevation, type HeightmapData } from './load-heightmap'
 import { computeSeasonColours, type Season } from './season-temperatures'
 
+// Approved exception: no animation studio (Leva), by user decision.
 const DURATION_MS = 600
 const SEASON_FADE_MS = 700
 const RESET_DURATION_MS = 700
 const INTRO_DURATION_MS = 800
 const INTRO_DISTANCE = 1.15
 const INTRO_POLAR = MathUtils.degToRad(35)
+// Approved exception: keep in sync with --color-canvas in app/globals.css
 const BACKGROUND = '#2f3336'
 const FIT_MARGIN = 1.06
 const START_DIRECTION = new Vector3(0, 3, 1).normalize()
@@ -88,7 +106,8 @@ function fitCamera(terrain: TerrainGeometryData, region: Region, fov: number, as
       for (const sz of [-1, 1]) {
         corner.set(sx * halfX, sy * halfY, sz * halfZ)
         const depth = corner.dot(forward)
-        const needed = Math.max(Math.abs(corner.dot(right)) / tanH, Math.abs(corner.dot(up)) / tanV) - depth
+        const needed =
+          Math.max(Math.abs(corner.dot(right)) / tanH, Math.abs(corner.dot(up)) / tanV) - depth
         if (needed > distance) distance = needed
       }
     }
@@ -98,8 +117,26 @@ function fitCamera(terrain: TerrainGeometryData, region: Region, fov: number, as
 
 const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2)
 
-export default function TerrainScene({ terrain, heightmap, region, exaggeration, resetSignal, marker, labelRef, pois = [], poiRefs, zoom = true, season = null, onViewChange, onRotateChange }: Props) {
-  const reducedMotion = usePrefersReducedMotion()
+export default function TerrainScene({
+  terrain,
+  heightmap,
+  region,
+  exaggeration,
+  resetSignal,
+  marker,
+  labelRef,
+  pois = [],
+  poiRefs,
+  zoom = true,
+  season = null,
+  onViewChange,
+  onRotateChange,
+}: Props) {
+  const reducedMotion = useReducedMotion() ?? false
+  const reducedMotionRef = useRef(reducedMotion)
+  useLayoutEffect(() => {
+    reducedMotionRef.current = reducedMotion
+  }, [reducedMotion])
   const controls = useRef<ComponentRef<typeof OrbitControls>>(null)
   const markerGroup = useRef<Group>(null)
   const labelAnchor = useRef<Object3D>(null)
@@ -130,7 +167,8 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
     if (!orbit || !callback) return
     const azimuth = orbit.getAzimuthalAngle()
     const distance = camera.position.distanceTo(orbit.target)
-    const kmPerPixel = (2 * distance * Math.tan(MathUtils.degToRad(camera.fov) / 2)) / Math.max(1, size.height)
+    const kmPerPixel =
+      (2 * distance * Math.tan(MathUtils.degToRad(camera.fov) / 2)) / Math.max(1, size.height)
     const last = lastView.current
     if (
       last &&
@@ -148,8 +186,8 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
     const u = (x - region.minX) / region.metresPerPixel
     const v = (region.maxY - y) / region.metresPerPixel
     return {
-      x: (u - region.width / 2) * region.metresPerPixel / 1000,
-      z: (v - region.height / 2) * region.metresPerPixel / 1000,
+      x: ((u - region.width / 2) * region.metresPerPixel) / 1000,
+      z: ((v - region.height / 2) * region.metresPerPixel) / 1000,
       elevation: sampleElevation(heightmap, u - 0.5, v - 0.5),
     }
   }, [marker.lat, marker.lng, region, heightmap])
@@ -161,8 +199,8 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
         const u = (x - region.minX) / region.metresPerPixel
         const v = (region.maxY - y) / region.metresPerPixel
         return {
-          x: (u - region.width / 2) * region.metresPerPixel / 1000,
-          z: (v - region.height / 2) * region.metresPerPixel / 1000,
+          x: ((u - region.width / 2) * region.metresPerPixel) / 1000,
+          z: ((v - region.height / 2) * region.metresPerPixel) / 1000,
           elevation: sampleElevation(heightmap, u - 0.5, v - 0.5),
         }
       }),
@@ -186,7 +224,8 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
   }
 
   useLayoutEffect(() => {
-    if (markerGroup.current) markerGroup.current.position.y = worldHeight(markerSpot.elevation, current.current)
+    if (markerGroup.current)
+      markerGroup.current.position.y = worldHeight(markerSpot.elevation, current.current)
   }, [markerSpot])
 
   useLayoutEffect(() => {
@@ -217,7 +256,7 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
     const array = attribute.array as Float32Array
     const { from, to } = seasonFade.current
     computeSeasonColours(terrain, region.id, season, to)
-    if (reducedMotion) {
+    if (reducedMotionRef.current) {
       seasonFade.current.start = null
       array.set(to)
       attribute.needsUpdate = true
@@ -227,14 +266,17 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
       seasonFade.current.start = performance.now()
     }
     invalidate()
-  }, [terrain, region.id, season, reducedMotion])
+  }, [terrain, region.id, season])
 
   const fitted = useRef(false)
   useLayoutEffect(() => {
     const orbit = controls.current
     if (!orbit) return
     startTarget.current.set(0, fit.centerY, 0)
-    startPosition.current.copy(START_DIRECTION).multiplyScalar(fit.distance).add(startTarget.current)
+    startPosition.current
+      .copy(START_DIRECTION)
+      .multiplyScalar(fit.distance)
+      .add(startTarget.current)
     if (fitted.current) {
       const offset = camera.position.clone().sub(orbit.target)
       orbit.target.copy(startTarget.current)
@@ -242,8 +284,10 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
     } else {
       fitted.current = true
       orbit.target.copy(startTarget.current)
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const from = new Spherical().setFromVector3(startPosition.current.clone().sub(startTarget.current))
+      if (!reducedMotionRef.current) {
+        const from = new Spherical().setFromVector3(
+          startPosition.current.clone().sub(startTarget.current)
+        )
         from.radius = fit.distance * INTRO_DISTANCE
         from.phi = INTRO_POLAR
         camera.position.setFromSpherical(from).add(startTarget.current)
@@ -300,7 +344,7 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
 
   useEffect(() => {
     if (current.current === exaggeration) return
-    if (reducedMotion) {
+    if (reducedMotionRef.current) {
       animation.current = null
       apply(exaggeration)
       return
@@ -308,8 +352,54 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
     animation.current = { from: current.current, to: exaggeration, start: performance.now() }
     invalidate()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [exaggeration, reducedMotion])
+  }, [exaggeration])
 
+  const wasReducedMotion = useRef(false)
+  useLayoutEffect(() => {
+    const becameReduced = reducedMotion && !wasReducedMotion.current
+    wasReducedMotion.current = reducedMotion
+    if (!becameReduced) return
+    const orbit = controls.current
+    if (orbit) {
+      // Flush OrbitControls' residual deltas with damping disabled, then restore the current pose.
+      const position = camera.position.clone()
+      const target = orbit.target.clone()
+      orbit.enableDamping = false
+      orbit.update()
+      camera.position.copy(position)
+      orbit.target.copy(target)
+    }
+    if (introAnimation.current || resetAnimation.current) {
+      introAnimation.current = null
+      resetAnimation.current = null
+      camera.position.copy(startPosition.current)
+      orbit?.target.copy(startTarget.current)
+    }
+    orbit?.update()
+    const running = animation.current
+    if (running) {
+      animation.current = null
+      current.current = running.to
+      applyExaggeration(terrain, running.to)
+      if (markerGroup.current)
+        markerGroup.current.position.y = worldHeight(markerSpot.elevation, running.to)
+      poiSpots.forEach((spot, index) => {
+        const group = poiGroups.current[index]
+        if (group) group.position.y = worldHeight(spot.elevation, running.to)
+      })
+    }
+    const fade = seasonFade.current
+    if (fade.start !== null) {
+      const attribute = terrain.geometry.getAttribute('color') as BufferAttribute
+      ;(attribute.array as Float32Array).set(fade.to)
+      attribute.needsUpdate = true
+      fade.start = null
+    }
+    reportView()
+    invalidate()
+  }, [reducedMotion, camera, terrain, markerSpot, poiSpots, reportView])
+
+  // Approved exception: Three.js camera/vertex updates run in R3F's render loop, which Motion does not drive; honours reducedMotion.
   useFrame(() => {
     const reset = resetAnimation.current
     const orbit = controls.current
@@ -346,7 +436,8 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
       const eased = easeInOut(progress)
       const attribute = terrain.geometry.getAttribute('color') as BufferAttribute
       const array = attribute.array as Float32Array
-      for (let i = 0; i < fade.to.length; i++) array[i] = fade.from[i] + (fade.to[i] - fade.from[i]) * eased
+      for (let i = 0; i < fade.to.length; i++)
+        array[i] = fade.from[i] + (fade.to[i] - fade.from[i]) * eased
       attribute.needsUpdate = true
       if (progress >= 1) fade.start = null
       else invalidate()
@@ -367,6 +458,7 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
     anchor.getWorldPosition(labelPoint).project(camera)
     const x = ((labelPoint.x + 1) / 2) * size.width
     const y = ((1 - labelPoint.y) / 2) * size.height
+    // Approved exception: per-frame label projection mutates the overlay in the render loop.
     label.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
     label.style.visibility = labelPoint.z < 1 ? 'visible' : 'hidden'
   })
@@ -380,6 +472,7 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
       anchor.getWorldPosition(labelPoint).project(camera)
       const x = ((labelPoint.x + 1) / 2) * size.width
       const y = ((1 - labelPoint.y) / 2) * size.height
+      // Approved exception: per-frame label projection mutates the overlay in the render loop.
       button.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
       button.style.visibility = labelPoint.z < 1 ? 'visible' : 'hidden'
     })
@@ -391,6 +484,7 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
     <>
       <color attach="background" args={[BACKGROUND]} />
       <fog attach="fog" args={[BACKGROUND, fit.distance * 2, fit.distance * 4]} />
+      {/* Approved exception: WebGL/data colour scale, not a UI class */}
       <hemisphereLight args={['#dfe6ee', '#2a2622', 0.9]} />
       <directionalLight position={[-350 * scale, 600 * scale, -300 * scale]} intensity={2.4} />
 
@@ -439,7 +533,7 @@ export default function TerrainScene({ terrain, heightmap, region, exaggeration,
         enableZoom={zoom}
         minDistance={fit.distance * 0.25}
         maxDistance={fit.distance * 1.5}
-        enableDamping
+        enableDamping={!reducedMotion}
         dampingFactor={0.08}
         maxPolarAngle={Math.PI / 2}
         onStart={() => onRotateChange?.(true)}

@@ -1,8 +1,9 @@
-import { setRequestLocale } from 'next-intl/server'
+import { isLocale } from '@/i18n/routing'
+import { notFound } from 'next/navigation'
 import { IntroClient } from '@/components/Intro'
 
 export default async function IntroPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
-  setRequestLocale(locale)
+  if (!isLocale(locale)) notFound()
   return <IntroClient />
 }

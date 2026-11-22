@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { NextIntlClientProvider, type AbstractIntlMessages } from 'next-intl'
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server'
+import { getMessages, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { isLocale, routing } from '@/i18n/routing'
 import { buildPageMetadata } from '@/utils/seo'
+import { MotionProvider } from '@/components/UI/MotionProvider'
 import './../globals.css'
 
 function pick(source: AbstractIntlMessages, keys: string[]): AbstractIntlMessages {
@@ -23,7 +24,16 @@ function pickClientMessages(messages: AbstractIntlMessages): AbstractIntlMessage
 
   return {
     common: pick(common, ['nav', 'intro', 'site', 'routeLoading', 'photoCredit', 'opensInNewTab']),
-    map: pick(map, ['dot', 'drawer', 'returnToMap', 'period', 'note', 'legend', 'resetView', 'zoomHint']),
+    map: pick(map, [
+      'dot',
+      'drawer',
+      'returnToMap',
+      'period',
+      'note',
+      'legend',
+      'resetView',
+      'zoomHint',
+    ]),
     mapTest: messages.mapTest,
     cities: { ...pick(cities, ['names', 'statSourcePrefix']), ...stats },
   }
@@ -54,17 +64,19 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
 
-  setRequestLocale(locale)
   const messages = await getMessages()
 
   return (
-    <html lang={locale}>
+    <html
+      lang={locale}
+      className="font-sans font-light tracking-wider bg-canvas text-ink min-h-full"
+    >
       <head>
         <link rel="stylesheet" href="https://use.typekit.net/fko0dwd.css" />
       </head>
-      <body suppressHydrationWarning>
+      <body suppressHydrationWarning className="min-h-full">
         <NextIntlClientProvider locale={locale} messages={pickClientMessages(messages)}>
-          {children}
+          <MotionProvider>{children}</MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

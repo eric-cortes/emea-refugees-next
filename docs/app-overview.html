@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EMEA Balkan route · How it works</title>
+    <!-- Favicon: links to the app's own icon file, so there is only one. Next.js: ../app/icon.svg. Other apps: ../public/favicon.svg. -->
+    <link rel="icon" type="image/svg+xml" href="../app/icon.svg" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #10141c;
+        --panel: #191f2b;
+        --line: #3c4960;
+        --text: #eef2fa;
+        --muted: #b2bfd3;
+        --ask: #edb891;
+        --records: #9cc9ff;
+        --agent: #c4b4ff;
+        --safety: #9ce0ba;
+        --import: #f2a7c8;
+        --tech: #ff6a00;
+        --neon: #39ff14;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        background-image:
+          repeating-linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--line) 40%, transparent) 0 1px,
+            transparent 1px 24px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--line) 40%, transparent) 0 1px,
+            transparent 1px 24px
+          );
+        color: var(--text);
+        font:
+          15px/1.45 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+      }
+      main {
+        display: flex;
+        align-items: flex-start;
+        gap: 28px;
+        width: max-content;
+        padding: 20px 24px;
+        zoom: var(--z, 1);
+      }
+      body.zooming {
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: crosshair;
+      }
+      .zoombox {
+        position: fixed;
+        z-index: 10;
+        pointer-events: none;
+        border: 1px solid var(--records);
+        background: color-mix(in srgb, var(--records) 15%, transparent);
+      }
+      main:focus-visible {
+        outline: 2px solid var(--records);
+        outline-offset: -2px;
+      }
+      main > * {
+        flex: none;
+        min-height: 0;
+      }
+      h1 {
+        font-size: clamp(26px, 3.4vw, 30px);
+        line-height: 1.15;
+        margin: 6px 0 10px;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0 0 6px;
+      }
+      h3 {
+        font-size: 16px;
+        margin: 0;
+      }
+      p {
+        margin: 6px 0;
+      }
+      .intro {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--ask);
+        font-weight: 750;
+      }
+      .col {
+        width: 340px;
+        padding-right: 4px;
+        height: calc(100vh / var(--z, 1) - 40px);
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+      }
+      .legend {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 16px 0 0;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .legend b {
+        color: var(--text);
+      }
+      .zoomhelp {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 5;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .zoomhelp ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: inherit;
+      }
+      .lanes {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .lane {
+        flex: none;
+        display: flex;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .lane > h3 {
+        flex: none;
+        width: 96px;
+        align-self: center;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 13px;
+        border-right: 1px solid var(--line);
+        padding-right: 12px;
+      }
+      .tl {
+        position: relative;
+        display: flex;
+        align-items: stretch;
+        min-height: 0;
+        padding-bottom: var(--band, 0px);
+      }
+      .backs {
+        position: absolute;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+      }
+      .bk {
+        position: absolute;
+        border: 2px solid currentColor;
+        border-top: 0;
+        border-radius: 0 0 14px 14px;
+        color: var(--ask);
+        visibility: hidden;
+      }
+      .bk::before {
+        content: '▲';
+        position: absolute;
+        left: 0;
+        top: -3px;
+        transform: translateX(-50%);
+        font-size: 11px;
+        line-height: 1;
+      }
+      .bk > span {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translate(-50%, 50%);
+        background: var(--bg);
+        padding: 0 8px;
+        font-size: 12px;
+        font-weight: 650;
+        white-space: nowrap;
+        color: inherit;
+      }
+      .b-ask {
+        color: var(--ask);
+      }
+      .b-records {
+        color: var(--records);
+      }
+      .b-agent {
+        color: var(--agent);
+      }
+      .backtext {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .tl > * {
+        flex: none;
+      }
+      .tl > .box + .box {
+        margin-left: 14px;
+      }
+      .box {
+        width: 310px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        padding: 12px 14px;
+        max-height: 810px;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+      }
+      .box p {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 4px 0;
+      }
+      .ar {
+        align-self: center;
+        padding: 0 10px;
+        color: var(--muted);
+        font-size: 26px;
+        line-height: 1;
+      }
+      .num {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+      .ask {
+        border-color: var(--ask);
+      }
+      .ask h2 {
+        color: var(--ask);
+      }
+      .records {
+        border-color: var(--records);
+      }
+      .records h2 {
+        color: var(--records);
+      }
+      .agent {
+        border-color: var(--agent);
+      }
+      .agent h2 {
+        color: var(--agent);
+      }
+      .import {
+        border-color: var(--import);
+      }
+      .import h2 {
+        color: var(--import);
+      }
+      .user {
+        border-color: var(--line);
+      }
+      .safety {
+        border-color: var(--safety);
+      }
+      .safety h2 {
+        color: var(--safety);
+      }
+      ul {
+        padding-left: 18px;
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      li {
+        margin: 3px 0;
+      }
+      .box .small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      code {
+        font-size: 0.92em;
+        color: var(--text);
+      }
+      a {
+        color: var(--records);
+      }
+      .t {
+        color: var(--tech);
+        font-weight: 800;
+      }
+      .m,
+      code.model {
+        color: var(--neon);
+        font-weight: 800;
+      }
+      @media (max-width: 600px) {
+        .zoomhelp {
+          display: none;
+        }
+        main {
+          padding: 16px;
+          gap: 20px;
+        }
+        .col {
+          width: 280px;
+          height: calc(100vh - 32px);
+        }
+        .box {
+          width: 270px;
+          padding: 10px 12px;
+        }
+        .lane > h3 {
+          width: 80px;
+        }
+      }
+      @media print {
+        .zoomhelp {
+          display: none;
+        }
+        :root {
+          color-scheme: light;
+          --bg: white;
+          --panel: #f5f6f8;
+          --line: #8894a6;
+          --text: #111827;
+          --muted: #374151;
+          --ask: #8b4a20;
+          --records: #215c97;
+          --agent: #69429a;
+          --safety: #216841;
+          --import: #a3306a;
+          --tech: #a64200;
+        }
+        html,
+        body {
+          height: auto;
+          overflow: visible;
+        }
+        main {
+          zoom: 1;
+          display: block;
+          height: auto;
+          overflow: visible;
+          padding: 10px;
+          max-width: 850px;
+          margin: auto;
+        }
+        body {
+          font-size: 11px;
+          background-image: none;
+        }
+        .col {
+          width: auto;
+          overflow: visible;
+          height: auto;
+        }
+        h1 {
+          font-size: 26px;
+        }
+        h2 {
+          font-size: 14px;
+        }
+        h3 {
+          margin-top: 18px;
+        }
+        .lanes {
+          display: block;
+        }
+        .lane {
+          display: block;
+        }
+        .lane > h3 {
+          width: auto;
+          border: 0;
+          padding: 0;
+          margin: 18px 0 6px;
+          font-size: 16px;
+          color: var(--text);
+          text-transform: none;
+          letter-spacing: 0;
+        }
+        .tl {
+          flex-wrap: wrap;
+          gap: 6px 0;
+          padding-bottom: 0;
+        }
+        .backs {
+          display: none;
+        }
+        .backtext {
+          position: static;
+          width: auto;
+          height: auto;
+          overflow: visible;
+          clip: auto;
+          white-space: normal;
+          margin: 6px 0 0;
+          font-size: 11px;
+        }
+        .backtext li {
+          margin: 2px 0;
+        }
+        .box {
+          width: 220px;
+          padding: 9px 12px;
+          break-inside: avoid;
+          overflow: visible;
+          max-height: none;
+        }
+        .box p,
+        ul {
+          font-size: 11px;
+        }
+        .ar {
+          padding: 0 4px;
+        }
+        .legend {
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 8px 22px;
+        }
+        .box .small {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main
+      id="strip"
+      tabindex="0"
+      role="region"
+      aria-label="How EMEA Balkan route works, scrolls sideways"
+    >
+      <header class="col">
+        <div class="eyebrow">A bilingual editorial journey</div>
+        <h1>EMEA Balkan route</h1>
+
+        <h2>What is this?</h2>
+        <p class="intro">
+          EMEA Balkan route is an English/German interactive account of refugee routes through
+          Europe, from Lesbos to Berlin.
+        </p>
+        <p class="intro">It does two jobs:</p>
+        <ul class="intro">
+          <li>
+            <b>Explain the route.</b> Explore period routes, city stories, photographs, and terrain.
+          </li>
+          <li>
+            <b>Connect stories to evidence.</b> Read sourced accounts and follow the underlying
+            publications.
+          </li>
+        </ul>
+
+        <h2 style="margin-top: 14px">Who is it for?</h2>
+        <p class="intro">
+          Readers interested in displacement and border policy use it in a desktop or mobile
+          browser. Both English and German have their own URL prefix.
+        </p>
+        <p class="intro">
+          Originally made for Vice Media Global and its editorial team, it connects geography with
+          the experiences and policies shaping the Balkan route. Tools used:
+          <span class="t">Next.js</span>, <span class="t">React</span>, and
+          <span class="t">Three.js</span>. New words or tool names? See the first two rows.
+        </p>
+
+        <div class="legend" aria-label="How to read this page">
+          <span><b>How to read this page</b></span
+          ><span>Start with the top row. Then scroll sideways. Scroll down for the next row.</span
+          ><span>The rows go from simple (what it does) to detailed (how it works).</span
+          ><span>Arrows (→) show the order of steps. A band that points back up is a loop.</span>
+        </div>
+        <div class="legend" aria-label="Colors">
+          <span><b>Colors</b></span
+          ><span><b style="color: var(--records)">Blue</b> = editorial facts and message data</span
+          ><span><b style="color: var(--ask)">Peach</b> = reader choices</span
+          ><span><b style="color: var(--agent)">Purple</b> = rendering and interaction</span
+          ><span><b style="color: var(--import)">Pink</b> = images, video, and terrain data</span
+          ><span><b style="color: var(--safety)">Green</b> = accessibility and maintenance</span
+          ><span><b>Gray</b> = reader-visible pages</span
+          ><span
+            ><b class="t">Bold orange text</b> = a technology (a tool the app is built with). The
+            second row explains each one.</span
+          ><span
+            ><b class="m">Bold neon green text</b> = an AI model or agent (this app does not call an
+            AI model).</span
+          >
+        </div>
+      </header>
+
+      <div class="lanes">
+        <div class="lane">
+          <h3>Words you'll see</h3>
+          <div class="tl">
+            <section class="box records">
+              <h2>Route and stories</h2>
+              <ul>
+                <li><b>Period</b>: a selected slice of the route, such as summer 2015 or 2025</li>
+                <li>
+                  <b>Chapter</b>: a city article with photographs, sources, a statistic, and
+                  regional terrain
+                </li>
+              </ul>
+            </section>
+            <section class="box ask">
+              <h2>Maps and accessibility</h2>
+              <ul>
+                <li>
+                  <b>Heightmap</b>: an image whose pixel values encode elevation and a country mask
+                </li>
+                <li>
+                  <b>Reduced motion</b>: a device preference that shows final states immediately
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="lane">
+          <h3>Tools and what they do</h3>
+          <div class="tl">
+            <section class="box user">
+              <h2>Site and interaction</h2>
+              <ul>
+                <li>
+                  <span class="t">Next.js 16.4.6</span>: App Router, locale layouts, metadata,
+                  trailing-slash pages, and static assets.
+                </li>
+                <li>
+                  <span class="t">React 19.3.1</span>: server-rendered articles and local client
+                  interaction.
+                </li>
+                <li>
+                  <span class="t">React DOM 19.3.1</span>: renders and hydrates the browser interface.
+                </li>
+                <li>
+                  <span class="t">TypeScript 6.0.3</span>: strict types and message-key
+                  declarations.
+                </li>
+                <li>
+                  <span class="t">Tailwind CSS 4.3.5</span>: utility styling and purpose-named theme
+                  tokens.
+                </li>
+                <li>
+                  <span class="t">@tailwindcss/postcss 4.3.5</span>: processes
+                  <span class="t">Tailwind</span> in the <span class="t">Next.js</span> CSS flow.
+                </li>
+                <li>
+                  <span class="t">next-intl 4.15.3</span>: English/German routing, messages, and
+                  locale number formatting.
+                </li>
+                <li>
+                  <span class="t">Motion 14.14.0</span>: in-view detection, counters, map reset, and
+                  transitions.
+                </li>
+                <li>
+                  <span class="t">Base UI 1.9.0</span>: buttons, dialogs, radio groups, and
+                  interactive tooltips.
+                </li>
+                <li>
+                  <span class="t">react-icons 5.7.0</span>: accessible decorative interface icons.
+                </li>
+              </ul>
+            </section>
+            <section class="box safety">
+              <h2>Terrain and maintenance</h2>
+              <ul>
+                <li>
+                  <span class="t">Three.js 0.187.0</span>: terrain geometry, camera, materials, and
+                  vertex colours.
+                </li>
+                <li>
+                  <span class="t">@react-three/fiber 9.8.2</span>: React-managed
+                  <span class="t">WebGL</span> scene and render loops.
+                </li>
+                <li>
+                  <span class="t">@react-three/drei 10.7.9</span>:
+                  <span class="t">OrbitControls</span> for terrain rotation and zoom.
+                </li>
+                <li>
+                  <span class="t">@types/three 0.187.0</span>: types for terrain geometry and cameras.
+                </li>
+                <li>
+                  <span class="t">@types/node 26.6.6</span>: types for runtime and configuration APIs.
+                </li>
+                <li>
+                  <span class="t">@types/react 19.3.0</span>: types for components, hooks, and props.
+                </li>
+                <li>
+                  <span class="t">@types/react-dom 19.3.0</span>: types for browser rendering APIs.
+                </li>
+                <li><span class="t">clsx 2.1.1</span>: conditional class composition.</li>
+                <li>
+                  <span class="t">tailwind-merge 3.7.1</span>: merges utility classes with custom
+                  text/tracking tokens.
+                </li>
+                <li><span class="t">ESLint 10.15.0</span>: source linting.</li>
+                <li>
+                  <span class="t">eslint-config-next 16.4.6</span>:
+                  <span class="t">Next.js</span> accessibility and
+                  <span class="t">TypeScript</span> lint rules.
+                </li>
+                <li>
+                  <span class="t">@typescript-eslint/parser 8.73.0</span>:
+                  <span class="t">TypeScript</span> syntax for <span class="t">ESLint</span>.
+                </li>
+                <li><span class="t">Prettier 3.10.1</span>: consistent formatting.</li>
+                <li><span class="t">Lefthook 2.2.2</span>: pre-commit and pre-push commands.</li>
+                <li>
+                  <span class="t">Node.js 26 / pnpm 11.24.0</span>: pinned development runtime and
+                  package manager.
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="lane">
+          <h3>Example</h3>
+          <div class="tl">
+            <section class="box user">
+              <span class="num">1</span>
+              <h2>Start with the journey</h2>
+              <p>
+                1. A reader opens /en/ or /de/, sees the intro video, and chooses Explore or waits
+                for the video to end. This introduces the people and places before map exploration.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Next.js</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box records">
+              <span class="num">2</span>
+              <h2>Choose a period</h2>
+              <p>
+                2. On the Europe map, the reader compares the 2015 corridor with later routes and
+                opens a city story or chapter.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Base UI</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box import">
+              <span class="num">3</span>
+              <h2>Read the evidence</h2>
+              <p>
+                3. A city chapter combines an article and regional terrain. Footnotes and Sources
+                connect its claims to publications.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">next-intl</span></p>
+            </section>
+          </div>
+        </div>
+
+        <div class="lane">
+          <h3>Intro</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Open a locale</h2>
+              <p>
+                The no-nav route renders the intro at /en/ or /de/ with the project title and
+                subtitle, giving new readers context before they explore the route.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">App Router</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>Watch the video</h2>
+              <p>
+                A muted, inline video fills the screen. Its accessible name comes from the common
+                namespace so readers in either language can identify the opening footage.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">React</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>Explore</h2>
+              <p>
+                The Explore link or video end starts navigation to the map; route children remain
+                mounted during loading so the reader keeps visual context while the map arrives.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Next.js</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Show the next page</h2>
+              <p>
+                The shared boundary fades the new page when motion is allowed and announces route
+                loading to screen readers, making the navigation state perceptible.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Motion</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span>Return to Intro from the menu → replay the opening</span>
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>Step 4 to step 1: Return to Intro from the menu → replay the opening.</li>
+          </ul>
+        </div>
+
+        <div class="lane">
+          <h3>Europe map</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Choose a period</h2>
+              <p>
+                The radio group selects summer 2015, winter 2015/16, 2018–2020, or 2025. The URL and
+                session period storage retain the reader's choice so returning from a chapter
+                preserves the comparison.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Base UI</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>Read the paths</h2>
+              <p>
+                Brand-coloured lines show main and branch routes; stop-coloured dots identify short
+                stories and waypoints. The cause chart uses IOM minimum counts to connect the
+                geography with the documented human cost.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Tailwind CSS</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>Pan and zoom</h2>
+              <p>
+                Mouse dragging and modified wheel input update the SVG viewBox and dot radius
+                without a <span class="t">React</span> render per frame to keep exploration
+                responsive; refs provide label anchors.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">React refs</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Open a city</h2>
+              <p>
+                City links open chapters; story buttons open an accessible video/image drawer. Reset
+                uses <span class="t">Motion</span> progress and respects reduced motion so readers
+                can recover their bearings comfortably.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Motion / Base UI</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span>Choose another period → update routes and labels</span>
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>Step 4 to step 1: Choose another period → update routes and labels.</li>
+          </ul>
+        </div>
+
+        <div class="lane">
+          <h3>City pages</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Pick a chapter</h2>
+              <p>
+                Lesbos, Athens, Sarajevo, Bihać, Vienna, and Berlin have articles, photographs,
+                actors, source notes, and previous/next links so readers can understand each place's
+                role along the route.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Next.js</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>Read the statistic</h2>
+              <p>
+                Locale-formatted counters show final values in server HTML and for screen readers,
+                then animate only after hydration and entry into view so the facts remain readable
+                without JavaScript or motion.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Motion / next-intl</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>Explore the region</h2>
+              <p>
+                Desktop chapters show 3D terrain; smaller screens show an SVG map. POI buttons open
+                image drawers and source text to connect the article to local geography on either
+                screen size.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">React Three Fiber</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Continue reading</h2>
+              <p>
+                Share links open external destinations; chapter links move along the route and the
+                map thumbnail restores the saved period so readers can continue without rebuilding
+                their context.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">React / Next.js</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span>Choose the next chapter → load its article and map</span>
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>Step 4 to step 1: Choose the next chapter → load its article and map.</li>
+          </ul>
+        </div>
+
+        <div class="lane">
+          <h3>3D terrain</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Decode elevation</h2>
+              <p>
+                Region definitions point to local heightmaps; image pixels decode into elevation and
+                a country mask through an offscreen canvas so chapter readers see the region's
+                physical shape from local data.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Three.js</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>Build the mesh</h2>
+              <p>
+                Geometry combines surface, walls, slab thickness, and vertical exaggeration. Vertex
+                colours show elevation or seasonal temperature data to make slopes and seasonal
+                conditions legible.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Three.js</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>Control the camera</h2>
+              <p>
+                <span class="t">Drei</span> <span class="t">OrbitControls</span> rotates and zooms.
+                <span class="t">R3F</span> camera/vertex interpolation stays in the render loop as
+                an approved exception to update the 3D scene smoothly. Reduced motion stops active
+                animations and damping while preserving a reader's idle camera view.
+              </p>
+              <p class="small">
+                <b>Uses:</b> <span class="t">@react-three/drei / @react-three/fiber</span>
+              </p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Explain and recover</h2>
+              <p>
+                Legends, scale, compass, and POI labels explain the view. Loading progress, retry,
+                unavailable <span class="t">WebGL</span>, and context loss have translated states.
+                These keep readers informed when terrain cannot render. No
+                <span class="t">Leva</span> studio is used.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Base UI / next-intl</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span
+                  >Change season or reset → update the scene without remounting the chapter</span
+                >
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>
+              Step 4 to step 1: Change season or reset → update the scene without remounting the
+              chapter.
+            </li>
+          </ul>
+        </div>
+
+        <div class="lane">
+          <h3>Sources</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Follow a footnote</h2>
+              <p>
+                An article footnote links to its source list within the chapter. Source IDs connect
+                article messages to the publication registry so readers can trace each claim.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Next.js</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>Open Sources</h2>
+              <p>
+                The /sources/ page groups Data, Reports, and Reporting for all cited publications.
+                Readers can browse the evidence in one place without opening every chapter.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">App Router</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>Read an original</h2>
+              <p>
+                External links include a new-tab announcement. Publication titles remain verbatim in
+                en/de source messages so readers can recognize and locate the originals.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">next-intl</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Understand limits</h2>
+              <p>
+                The page explains minimum counts, event dates, and the stated access date; the
+                editorial evidence is static content, not a live API feed. This helps readers judge
+                the scope and timing of the claims.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">JSON</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span>Return to a chapter → connect the publication to the claim</span>
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>Step 4 to step 1: Return to a chapter → connect the publication to the claim.</li>
+          </ul>
+        </div>
+
+        <div class="lane">
+          <h3>Imprint</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Open the menu</h2>
+              <p>
+                The nearest shared nav layout provides the hamburger and full-screen accessible
+                menu. It retains route-keyed open state so readers can find credits and other pages
+                consistently.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Base UI Dialog</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>Choose Imprint</h2>
+              <p>
+                The /impressum/ route uses shared content-page styling and locale metadata so readers
+                can identify the credits page in either language.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Next.js</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>Read the credits</h2>
+              <p>
+                Translated credits describe elevation, Europe paths, SRTM, ETOPO, and border data.
+                They acknowledge contributors and explain the provenance of the maps.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">next-intl</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Continue</h2>
+              <p>
+                The menu links back to the map, intro, sources, or the other language using client
+                navigation so readers can continue exploring without a full page reload.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">App Router</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span>Switch language → read the same page in the other locale</span>
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>Step 4 to step 1: Switch language → read the same page in the other locale.</li>
+          </ul>
+        </div>
+
+        <div class="lane">
+          <h3>Language and structure</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Prefix every route</h2>
+              <p>
+                The proxy and routing config choose en or de; both locale URL trees use trailing
+                slashes and locale-aware metadata so readers can share stable links in their language.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">next-intl / Next.js</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>Load messages</h2>
+              <p>
+                Six <span class="t">JSON</span> namespaces live under each locale. global.d.ts takes
+                its key types from English; en/de keys must stay aligned so developers catch missing
+                message references before readers encounter them.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">TypeScript</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>Filter client data</h2>
+              <p>
+                The root locale layout sends only needed messages, including live terrain text under
+                the historical mapTest name. Articles and source lists render on the server to keep
+                the client payload smaller while retaining readable page content.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">NextIntlClientProvider</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Share the shell</h2>
+              <p>
+                Locale layout provides <span class="t">Motion</span> and Tooltip providers; site
+                layout provides route transitions; nav and city layouts provide their nearest shared
+                UI so navigation preserves shared state and avoids unnecessary remounts.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">App Router</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span>Add a client namespace → update the layout message filter</span>
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>Step 4 to step 1: Add a client namespace → update the layout message filter.</li>
+          </ul>
+        </div>
+
+        <div class="lane">
+          <h3>Theme and motion</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Use the dark theme</h2>
+              <p>
+                Dark-only mode is an explicit user decision. Canvas, surfaces, ink, brand, action,
+                and stop colours have purpose tokens so developers can style editorial content and
+                interactive states consistently.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Tailwind CSS</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>Style with utilities</h2>
+              <p>
+                globals.css contains the <span class="t">Tailwind</span> import and theme
+                tokens/keyframes. Components use named colours, custom text/tracking scales, and cn.
+                Shared scales prevent one-off styling from drifting between features.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">clsx / tailwind-merge</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>Respect preferences</h2>
+              <p>
+                One <span class="t">MotionConfig</span> uses reducedMotion=user. Hooks stop
+                in-flight animations and show final states; simple CSS effects use motion-safe.
+                Readers who request less motion can keep exploring comfortably.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Motion</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Keep controls usable</h2>
+              <p>
+                <span class="t">Base UI</span> manages dialog focus, radios, and tooltips. Every
+                focusable UI gets the action focus ring. Non-interactive map graphics use decorative
+                HoverHint so keyboard users can find real controls without extra tab stops.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Base UI</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span>Preference changes during animation → stop and show the final state</span>
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>
+              Step 4 to step 1: Preference changes during animation → stop and show the final state.
+            </li>
+          </ul>
+        </div>
+
+        <div class="lane">
+          <h3>Scripts, hooks, CI</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Use pinned tools</h2>
+              <p>
+                Node 26 and <span class="t">pnpm</span> 11 are documented and pinned. Install
+                dependencies before development; Linux-installed modules need reinstalling on macOS.
+                Matching tools reduces environment differences between developers and CI.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Node.js / pnpm</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>Format before commit</h2>
+              <p>
+                <span class="t">Lefthook</span> runs <span class="t">Prettier</span> on staged
+                files, <span class="t">ESLint</span> fixes on staged code, then the
+                <span class="t">Tailwind</span> policy script. Fixed files are staged by the
+                configured hook so submitted changes follow the same source conventions.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Lefthook / Prettier / ESLint</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>Validate before push</h2>
+              <p>
+                validate runs lint, format:check, typecheck, and check:tailwind. The standard
+                <span class="t">Tailwind</span> script is protected from edits so developers fix
+                violations in app code rather than weakening the policy.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">pnpm</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Validate in CI</h2>
+              <p>
+                Pull requests, main/development pushes, and manual dispatch validate and build.
+                Separate jobs use <span class="t">actionlint</span> 1.7.12 and
+                <span class="t">gitleaks</span> 8.30.1 with full history and redaction to give
+                reviewers repeatable validation and avoid exposing scanned secrets in logs.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">GitHub Actions</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span>An authorized check fails → fix the source and rerun that check</span>
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>
+              Step 4 to step 1: An authorized check fails → fix the source and rerun that check.
+            </li>
+          </ul>
+        </div>
+
+        <div class="lane">
+          <h3>Run and test</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Develop</h2>
+              <p>
+                <span class="t">pnpm</span> install prepares dependencies and hooks;
+                <span class="t">pnpm</span> dev starts the app. <span class="t">pnpm</span> build
+                produces a release and <span class="t">pnpm</span> start serves it so developers
+                can work locally and preview production output with documented commands.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">pnpm / Next.js</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>Use the checks</h2>
+              <p>
+                lint, lint:fix, format, format:check, typecheck, check:tailwind, and validate are
+                available scripts. typecheck generates <span class="t">Next.js</span> route types
+                first so developers can catch invalid route and message references before release.
+              </p>
+              <p class="small">
+                <b>Uses:</b> <span class="t">ESLint / Prettier / TypeScript</span>
+              </p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>No tests</h2>
+              <p>
+                This app has no tests. Adding a test setup requires user approval; no test tooling
+                is added by this migration so the project's validation scope remains explicit.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">TypeScript</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Migration status</h2>
+              <p>
+                Dependencies were installed and node_modules was rebuilt in the Linux sandbox;
+                <span class="t">pnpm</span> format was run. Lint, typecheck, the Tailwind check,
+                build, and tests were not run. These limits tell reviewers which validation is still
+                outstanding in the originating chat.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">pnpm</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span
+                  >Checks explicitly requested in the originating chat → run only the authorized
+                  checks</span
+                >
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>
+              Step 4 to step 1: Checks explicitly requested in the originating chat → run only the
+              authorized checks.
+            </li>
+          </ul>
+        </div>
+
+        <div class="lane">
+          <h3>Folders</h3>
+          <div class="tl" style="--band: 40px">
+            <section class="box agent">
+              <span class="num">1</span>
+              <h2>Routes and messages</h2>
+              <p>
+                app/[locale]/ holds layouts and page routes. messages/en/ and messages/de/ hold
+                common, map, cities, mapTest, sources, and impressum <span class="t">JSON</span>.
+                i18n/ holds routing and request loading so developers can find each locale's pages
+                and text together.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Next.js / next-intl</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">2</span>
+              <h2>UI and interaction</h2>
+              <p>
+                components/UI/ holds shared <span class="t">Base UI</span> parts. Intro/, Layout/,
+                Map/, Cities/, and TerrainMap/ group features. hooks/ holds useMediaQuery; map-local
+                hooks use camelCase so developers can locate shared behavior and feature code.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">React / Base UI</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">3</span>
+              <h2>Data and helpers</h2>
+              <p>
+                constants/ holds route, region, city, source IDs, and geographic paths. lib/ holds
+                cn and message-key types; utils/ holds SEO, projection, period storage, and pathname
+                helpers to keep reusable data and logic consistent across pages.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">TypeScript</span></p>
+            </section>
+            <div class="ar" aria-hidden="true">→</div>
+            <section class="box agent">
+              <span class="num">4</span>
+              <h2>Assets and maintenance</h2>
+              <p>
+                public/assets/ holds video, photos, and heightmaps. app/icon.svg is the brand-circle
+                favicon. scripts/, .github/workflows/, and root configs hold tooling; docs/ holds
+                this page and screenshots.
+              </p>
+              <p class="small"><b>Uses:</b> <span class="t">Tailwind CSS / GitHub Actions</span></p>
+            </section>
+            <div class="backs" aria-hidden="true">
+              <div class="bk b-agent" data-from="4" data-to="1" data-d="1">
+                <span>Edit a feature → keep messages, docs, and its shared layout consistent</span>
+              </div>
+            </div>
+          </div>
+          <ul class="backtext">
+            <li>Back paths:</li>
+            <li>
+              Step 4 to step 1: Edit a feature → keep messages, docs, and its shared layout
+              consistent.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </main>
+    <aside class="zoomhelp" aria-label="Zoom help">
+      <ul>
+        <li>Cmd + drag: zoom into an area</li>
+        <li>Cmd + scroll, or pinch: zoom in and out</li>
+        <li>Cmd + 0: back to full width</li>
+      </ul>
+    </aside>
+    <script>
+      ;(function () {
+        function place() {
+          Array.prototype.forEach.call(document.querySelectorAll('.tl'), function (tl) {
+            var b = tl.querySelectorAll(':scope > .box')
+            if (!b.length) return
+            var bottom = b[0].offsetTop + b[0].offsetHeight,
+              n = {}
+            Array.prototype.forEach.call(tl.querySelectorAll('.bk'), function (a) {
+              var f = b[a.dataset.from - 1],
+                t = b[a.dataset.to - 1]
+              if (!f || !t) return
+              var k = (n[a.dataset.to] = (n[a.dataset.to] || 0) + 1),
+                x1 = t.offsetLeft + t.offsetWidth / 2 + (k - 1) * 10,
+                x2 = f.offsetLeft + f.offsetWidth / 2
+              a.style.left = x1 + 'px'
+              a.style.width = Math.max(0, x2 - x1) + 'px'
+              a.style.top = bottom + 'px'
+              a.style.height = 18 + (a.dataset.d - 1) * 24 + 'px'
+              a.style.visibility = 'visible'
+            })
+          })
+        }
+        place()
+        window.addEventListener('resize', place)
+        window.addEventListener('load', place)
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(place)
+
+        // Zoom: CSS zoom on main via --z. Cmd/Ctrl + drag a box to zoom to it; Cmd/Ctrl + wheel zooms at the pointer.
+        var main = document.getElementById('strip'),
+          root = document.documentElement,
+          zoom = 1,
+          userZoomed = false,
+          MIN = 0.2,
+          MAX = 1,
+          drag = null,
+          box = document.createElement('div')
+        box.className = 'zoombox'
+        box.hidden = true
+        document.body.appendChild(box)
+
+        function clamp(z) {
+          return Math.min(MAX, Math.max(MIN, z))
+        }
+        // main's top-left in page (scroll-inclusive) pixels; not affected by its own zoom
+        function origin() {
+          var r = main.getBoundingClientRect()
+          return { x: r.left + window.pageXOffset, y: r.top + window.pageYOffset }
+        }
+        // Zoom to z so that content point (cx, cy) ends up at client position (px, py).
+        function zoomTo(z, cx, cy, px, py) {
+          var o = origin()
+          zoom = clamp(z)
+          main.style.setProperty('--z', zoom)
+          window.scrollTo(o.x + cx * zoom - px, o.y + cy * zoom - py)
+          place()
+        }
+        function zoomAt(z, px, py) {
+          var o = origin()
+          zoomTo(
+            z,
+            (window.pageXOffset + px - o.x) / zoom,
+            (window.pageYOffset + py - o.y) / zoom,
+            px,
+            py
+          )
+        }
+        function norm(e) {
+          var x = Math.min(drag.x, e.clientX),
+            y = Math.min(drag.y, e.clientY)
+          return { x: x, y: y, w: Math.abs(e.clientX - drag.x), h: Math.abs(e.clientY - drag.y) }
+        }
+        function end() {
+          drag = null
+          box.hidden = true
+          document.body.classList.remove('zooming')
+        }
+        window.addEventListener('pointerdown', function (e) {
+          if (e.pointerType !== 'mouse' || e.button !== 0 || !e.isPrimary) return
+          if (!(e.metaKey || e.ctrlKey)) return // plain drag stays normal browser behaviour
+          if (e.clientX >= root.clientWidth || e.clientY >= root.clientHeight) return // scrollbar
+          e.preventDefault()
+          drag = { x: e.clientX, y: e.clientY }
+          document.body.classList.add('zooming')
+          var sel = window.getSelection && window.getSelection()
+          if (sel) sel.removeAllRanges()
+        })
+        window.addEventListener('pointermove', function (e) {
+          if (!drag) return
+          var r = norm(e)
+          box.style.left = r.x + 'px'
+          box.style.top = r.y + 'px'
+          box.style.width = r.w + 'px'
+          box.style.height = r.h + 'px'
+          box.hidden = false
+        })
+        window.addEventListener('pointerup', function (e) {
+          if (!drag) return
+          var r = norm(e)
+          end()
+          if (r.w < 10 || r.h < 10) return
+          userZoomed = true
+          var o = origin(),
+            vw = root.clientWidth,
+            vh = root.clientHeight,
+            cx = (window.pageXOffset + r.x + r.w / 2 - o.x) / zoom,
+            cy = (window.pageYOffset + r.y + r.h / 2 - o.y) / zoom
+          zoomTo(zoom * Math.min(vw / r.w, vh / r.h), cx, cy, vw / 2, vh / 2)
+        })
+        window.addEventListener('pointercancel', end)
+        window.addEventListener('blur', end)
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && drag) end()
+          // Cmd/Ctrl + 0: back to the default fitted view (phone layout: leave to the browser)
+          if (
+            (e.metaKey || e.ctrlKey) &&
+            (e.key === '0' || e.code === 'Digit0' || e.code === 'Numpad0') &&
+            !window.matchMedia('(max-width: 600px)').matches
+          ) {
+            e.preventDefault()
+            userZoomed = false
+            fit()
+          }
+        })
+        document.addEventListener('selectstart', function (e) {
+          if (drag) e.preventDefault()
+        })
+        window.addEventListener(
+          'wheel',
+          function (e) {
+            if (!e.metaKey && !e.ctrlKey) return
+            e.preventDefault()
+            userZoomed = true
+            zoomAt(zoom * Math.exp(-e.deltaY * 0.002), e.clientX, e.clientY)
+          },
+          { passive: false }
+        )
+
+        // Default view: fit the width of main in the window (never above 1) until the user zooms.
+        // Height is ignored; the user scrolls down through the rows.
+        // Phone layout is left at zoom 1 (native pinch).
+        function fit() {
+          if (userZoomed || window.matchMedia('(max-width: 600px)').matches) return
+          main.style.setProperty('--z', 1) // measure unzoomed
+          place()
+          var w = main.offsetWidth
+          if (!w) return
+          var f = Math.min(1, root.clientWidth / w)
+          MIN = Math.min(0.2, f)
+          zoom = clamp(f)
+          main.style.setProperty('--z', zoom)
+          window.scrollTo(0, 0)
+          place()
+        }
+        fit()
+        window.addEventListener('load', fit)
+        window.addEventListener('resize', fit)
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit)
+      })()
+    </script>
+  </body>
+</html>

@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl'
 import type { PhotoCredit as PhotoCreditData } from '@/constants/cities'
+import { cn } from '@/lib/cn'
 import ExternalLink from './ExternalLink'
 
 export interface PhotoCreditProps {
@@ -10,22 +11,22 @@ export interface PhotoCreditProps {
 export default function PhotoCredit({ credit, className }: PhotoCreditProps) {
   const t = useTranslations('common')
   const newTabLabel = t('opensInNewTab')
-  const { author, license, licenseUrl, source } = credit
+  const { authorKey, licenseKey, licenseUrl, source } = credit
 
   return (
-    <p className={className ? `mt-1 text-xs text-white/50 ${className}` : 'mt-1 text-xs text-white/50'}>
+    <p className={cn('mt-1 text-xs text-white/50', className)}>
       {t('photoCredit.label')}{' '}
       <ExternalLink href={source} newTabLabel={newTabLabel}>
-        {author}
+        {t(`photoCredit.authors.${authorKey}`)}
       </ExternalLink>
-      {' · '}
-      {!license && t('photoCredit.publicDomain')}
-      {license && licenseUrl && (
+      {t('photoCredit.separator')}
+      {!licenseKey && t('photoCredit.publicDomain')}
+      {licenseKey && licenseUrl && (
         <ExternalLink href={licenseUrl} newTabLabel={newTabLabel}>
-          {license}
+          {t(`photoCredit.licenses.${licenseKey}`)}
         </ExternalLink>
       )}
-      {license && !licenseUrl && license}
+      {licenseKey && !licenseUrl && t(`photoCredit.licenses.${licenseKey}`)}
     </p>
   )
 }

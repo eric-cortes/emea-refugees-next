@@ -1,15 +1,48 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-bg: #2f3336;
-  --color-teal: #41c7c7;
-  --color-red: #fe6a6a;
+  /* Approved exception: the theme is dark only by user decision. */
+  --color-canvas: #2f3336;
+  --color-surface: #26292b;
+  --color-surface-raised: #1b1f22;
+  --color-brand: #41c7c7;
+  --color-action: #41c7c7;
+  --color-stop: #fe6a6a;
   --color-land: #52585d;
-  --color-panel: #26292b;
+  --color-land-route: #222222;
+  --color-ink: #ffffff;
+  --font-sans: 'aktiv-grotesk', sans-serif;
+
+  --text-2xs: 10px;
+  --text-2xs--line-height: 1.5;
+  --text-stat-source: 0.65rem;
+  --text-stat-source--line-height: 1.5;
+  --text-stat-label: 0.7rem;
+  --text-stat-label--line-height: 1.5;
+  --text-article: 0.9375rem;
+  --text-article--line-height: 1.5;
+  --text-article-heading: 1.3rem;
+  --text-article-heading--line-height: 1.5;
+  --text-section: 1.6rem;
+  --text-section--line-height: 1.5;
+  --text-intro: clamp(1.5rem, 5vw, 3.5rem);
+  --text-intro--line-height: 1.5;
+  --tracking-label: 0.1em;
+  --tracking-menu: 0.2em;
+  --tracking-title: 0.4em;
+  --breakpoint-map: 801px;
+  --breakpoint-wide: 1100px;
+  --breakpoint-terrain: 1540px;
 
   --animate-fade-in: fade-in 1.2s ease both;
+  --animate-fade-in-400: fade-in 1.2s ease 0.4s both;
+  --animate-fade-in-1000: fade-in 1.2s ease 1s both;
+  --animate-fade-in-1500: fade-in 1.2s ease 1.5s both;
+  --animate-fade-in-2500: fade-in 1.2s ease 2.5s both;
+  --animate-fade-in-fast: fade-in 0.7s ease both;
   --animate-scale-up: scale-up 3s ease both;
   --animate-draw: draw 6s 1.5s forwards;
+  --animate-draw-immediate: draw 6s forwards;
   --animate-lookit: lookit 1.8s infinite;
 
   @keyframes fade-in {
@@ -33,44 +66,5 @@
       stroke-width: 18px;
       stroke: transparent;
     }
-  }
-}
-
-@layer base {
-  html,
-  body {
-    margin: 0;
-    min-height: 100%;
-    background: var(--color-bg);
-    color: #fff;
-    font-family: 'aktiv-grotesk', sans-serif;
-    font-weight: 300;
-    letter-spacing: 0.05em;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-weight: 400;
-  }
-
-  a:focus-visible,
-  button:focus-visible,
-  [role='button']:focus-visible,
-  video:focus-visible {
-    outline: 3px solid var(--color-teal);
-    outline-offset: 3px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
   }
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import type { PoiId } from '@/lib/message-keys'
 import TerrainStatus from './TerrainStatus'
 
 const TerrainCanvas = dynamic(() => import('./TerrainCanvas'), {
@@ -11,7 +12,7 @@ const TerrainCanvas = dynamic(() => import('./TerrainCanvas'), {
 interface Props {
   regionId: string
   zoom?: boolean
-  onPoiSelect?: (id: string) => void
+  onPoiSelect?: (id: PoiId, trigger: HTMLButtonElement) => void
 }
 
 export default function TerrainCanvasClient({ regionId, zoom, onPoiSelect }: Props) {
