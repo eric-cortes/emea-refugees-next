@@ -1,4 +1,4 @@
-import { isPeriodId, type PeriodId } from '@/constants/routes'
+import { isPeriodId, type PeriodId } from '@/config/routes'
 
 const KEY = 'map-period'
 

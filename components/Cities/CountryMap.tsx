@@ -1,5 +1,5 @@
 import { MapDot } from '@/components/UI'
-import { WORLD_PATHS } from '@/constants/world-paths'
+import { WORLD_PATHS } from '@/config/world-paths'
 
 interface CountryMapProps {
   cx: number

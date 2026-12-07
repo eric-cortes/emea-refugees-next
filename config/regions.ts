@@ -1,5 +1,5 @@
 import type { CitySlug, PoiId, RegionId } from '@/lib/message-keys'
-import type { PhotoCredit } from '@/constants/cities'
+import type { PhotoCredit } from '@/config/cities'
 
 export interface PoiImage {
   src: string

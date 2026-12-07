@@ -20,7 +20,7 @@ import {
   type Object3D,
   type PerspectiveCamera,
 } from 'three'
-import type { Region, RegionPoi } from '@/constants/regions'
+import type { Region, RegionPoi } from '@/config/regions'
 import { projectLaea } from '@/utils/laea'
 import { useReducedMotion } from 'motion/react'
 import { applyExaggeration, worldHeight, type TerrainGeometryData } from './build-terrain-geometry'

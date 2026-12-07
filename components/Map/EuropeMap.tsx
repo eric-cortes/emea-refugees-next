@@ -1,7 +1,7 @@
 import type { ReactNode, Ref } from 'react'
-import { CITIES } from '@/constants/cities'
-import { WAYPOINTS } from '@/constants/routes'
-import { EUROPE_PATHS } from '@/constants/europe-paths'
+import { CITIES } from '@/config/cities'
+import { WAYPOINTS } from '@/config/routes'
+import { EUROPE_PATHS } from '@/config/europe-paths'
 
 interface EuropeMapProps {
   ref?: Ref<SVGSVGElement>

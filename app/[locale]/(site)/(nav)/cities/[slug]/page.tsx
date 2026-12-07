@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { CityView } from '@/components/Cities'
-import { getCity, PAGE_SLUGS } from '@/constants/cities'
+import { getCity, PAGE_SLUGS } from '@/config/cities'
 import { isLocale, routing } from '@/i18n/routing'
 import { buildPageMetadata } from '@/utils/seo'
 

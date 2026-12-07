@@ -1,4 +1,4 @@
-import type { PageCity } from '@/constants/cities'
+import type { PageCity } from '@/config/cities'
 import CityArticle from './CityArticle'
 import CityMap from './CityMap'
 

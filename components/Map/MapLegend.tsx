@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import type { Period } from '@/constants/routes'
+import type { Period } from '@/config/routes'
 
 interface Props {
   period: Period

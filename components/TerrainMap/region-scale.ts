@@ -1,4 +1,4 @@
-import type { Region } from '@/constants/regions'
+import type { Region } from '@/config/regions'
 
 const REFERENCE_HALF_EXTENT_KM = 444
 

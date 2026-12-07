@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl'
 import { RxArrowLeft, RxArrowRight } from 'react-icons/rx'
 import TransitionLink from '@/components/Layout/TransitionLink'
 import type { PageSlug } from '@/lib/message-keys'
-import { CHAPTER_ORDER } from '@/constants/cities'
+import { CHAPTER_ORDER } from '@/config/cities'
 
 interface ChapterNavProps {
   slug: PageSlug

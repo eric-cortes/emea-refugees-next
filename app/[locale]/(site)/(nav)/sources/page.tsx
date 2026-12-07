@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { ContentPage, ExternalLink, SectionHeading } from '@/components/UI'
-import { SOURCE_GROUPS } from '@/constants/sources'
+import { SOURCE_GROUPS } from '@/config/sources'
 import { isLocale, routing } from '@/i18n/routing'
 import { buildPageMetadata } from '@/utils/seo'
 

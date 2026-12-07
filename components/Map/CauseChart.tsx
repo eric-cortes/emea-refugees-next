@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import { ExternalLink, SectionHeading } from '@/components/UI'
-import { ROUTE_CAUSES } from '@/constants/causes'
+import { ROUTE_CAUSES } from '@/config/causes'
 import AnimatedBar from './AnimatedBar'
 import CountUp from './CountUp'
 

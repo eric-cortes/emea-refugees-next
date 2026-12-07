@@ -1,4 +1,4 @@
-import type { Region } from '@/constants/regions'
+import type { Region } from '@/config/regions'
 
 export interface HeightmapData {
   width: number

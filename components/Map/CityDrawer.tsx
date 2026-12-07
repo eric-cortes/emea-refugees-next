@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { useCallback, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { isStoryId } from '@/lib/message-keys'
-import type { PoiImage } from '@/constants/regions'
+import type { PoiImage } from '@/config/regions'
 import { Drawer, PhotoCredit, type DrawerProps } from '@/components/UI'
 
 interface CityDrawerProps {

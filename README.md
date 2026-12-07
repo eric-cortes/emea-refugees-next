@@ -62,7 +62,7 @@ The theme is dark only. Motion respects reduced motion; R3F render-loop camera/v
 | -------------- | ------------------------------------------------------------------- |
 | `app/[locale]` | Locale layout, not-found page, and the `(site)` routes              |
 | `components/`  | UI, Layout, Map, Cities, Intro, Terrain, and TerrainMap components  |
-| `constants/`   | Cities, regions, causes, sources, and map path data                 |
+| `config/`      | Cities, regions, causes, sources, and map path data                 |
 | `i18n/`        | next-intl routing, request config, and navigation helpers           |
 | `messages/`    | Translation JSON files, one folder per locale                       |
 | `hooks/`       | Shared hooks such as `useMediaQuery`                                |
@@ -82,8 +82,8 @@ The root layout (`app/[locale]/layout.tsx`) sends only the client-needed namespa
 
 ## Content
 
-- `constants/cities.ts` defines each city: `slug`, map position (`cx`, `cy`), `type` (`route` or `stop`), `hasPage`, `images`, optional `video`, `stat`, and `lat`/`lng`. Cities with `hasPage: true` get a page at `/cities/<slug>/`. City names and article text are in `messages/<locale>/cities.json`.
-- `constants/regions.ts` defines the terrain regions: heightmap, pixel size, bounds, elevation and exaggeration settings, a marker, and optional points of interest.
+- `config/cities.ts` defines each city: `slug`, map position (`cx`, `cy`), `type` (`route` or `stop`), `hasPage`, `images`, optional `video`, `stat`, and `lat`/`lng`. Cities with `hasPage: true` get a page at `/cities/<slug>/`. City names and article text are in `messages/<locale>/cities.json`.
+- `config/regions.ts` defines the terrain regions: heightmap, pixel size, bounds, elevation and exaggeration settings, a marker, and optional points of interest.
 - Images are stored with their real `width` and `height`. When you add an image, add its pixel size to the entry.
 
 ## Project conventions

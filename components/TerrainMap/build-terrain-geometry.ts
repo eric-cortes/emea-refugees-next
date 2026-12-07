@@ -1,5 +1,5 @@
 import { BufferAttribute, BufferGeometry, Color } from 'three'
-import type { Region } from '@/constants/regions'
+import type { Region } from '@/config/regions'
 import { WALL_COLOUR, elevationColour } from './elevation-colours'
 import type { HeightmapData } from './load-heightmap'
 

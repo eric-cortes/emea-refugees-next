@@ -6,7 +6,7 @@ import { useReducedMotion } from 'motion/react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { useTranslations } from 'next-intl'
 import { RxHand, RxReset } from 'react-icons/rx'
-import { getCity } from '@/constants/cities'
+import { getCity } from '@/config/cities'
 import {
   Button,
   HoverHint,
@@ -16,7 +16,7 @@ import {
   PILL_INTERACTIVE_CLASS,
   Tooltip,
 } from '@/components/UI'
-import { getRegion } from '@/constants/regions'
+import { getRegion } from '@/config/regions'
 import { buildTerrainGeometry, type TerrainGeometryData } from './build-terrain-geometry'
 import { cn } from '@/lib/cn'
 import { loadHeightmap, type HeightmapData } from './load-heightmap'

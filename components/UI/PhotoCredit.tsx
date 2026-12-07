@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import type { PhotoCredit as PhotoCreditData } from '@/constants/cities'
+import type { PhotoCredit as PhotoCreditData } from '@/config/cities'
 import { cn } from '@/lib/cn'
 import ExternalLink from './ExternalLink'
 

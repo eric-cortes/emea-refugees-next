@@ -3,7 +3,7 @@
 import CountUp from '@/components/Map/CountUp'
 import { useTranslations } from 'next-intl'
 import type { PageSlug } from '@/lib/message-keys'
-import type { CityStat } from '@/constants/cities'
+import type { CityStat } from '@/config/cities'
 
 interface RouteInfoProps {
   slug: PageSlug

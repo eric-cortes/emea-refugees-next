@@ -13,7 +13,7 @@ import {
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { RxReset } from 'react-icons/rx'
-import { CITIES, getCity, type City } from '@/constants/cities'
+import { CITIES, getCity, type City } from '@/config/cities'
 import {
   DEFAULT_PERIOD,
   PERIODS,
@@ -23,8 +23,8 @@ import {
   getRoutePoints,
   isPeriodId,
   type PeriodId,
-} from '@/constants/routes'
-import { EUROPE_PATHS } from '@/constants/europe-paths'
+} from '@/config/routes'
+import { EUROPE_PATHS } from '@/config/europe-paths'
 import TransitionLink from '@/components/Layout/TransitionLink'
 import TerrainLegendBox from '@/components/TerrainMap/TerrainLegendBox'
 import {
