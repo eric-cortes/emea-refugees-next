@@ -5,7 +5,7 @@ import { getMessages, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { isLocale, routing } from '@/i18n/routing'
 import { buildPageMetadata } from '@/utils/seo'
-import { MotionProvider } from '@/components/UI/MotionProvider'
+import { MotionProvider } from '@/providers/MotionProvider'
 import './../globals.css'
 
 function pick(source: AbstractIntlMessages, keys: string[]): AbstractIntlMessages {

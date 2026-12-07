@@ -43,8 +43,8 @@ import { useReducedMotion } from 'motion/react'
 import CityDrawer from './CityDrawer'
 import EuropeMap from './EuropeMap'
 import MapLegend from './MapLegend'
-import { useMapAspect } from './useMapAspect'
-import { useMapView, viewBoxFor, type MapView } from './useMapView'
+import { useMapAspect } from '@/hooks/useMapAspect'
+import { useMapView, viewBoxFor, type MapView } from '@/hooks/useMapView'
 
 const DRAWER_CITIES = CITIES.filter(city => city.type === 'stop').map(city => city.slug)
 

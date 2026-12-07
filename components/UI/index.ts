@@ -13,6 +13,5 @@ export {
 } from './SegmentedSwitch'
 export { default as Tooltip, type TooltipProps } from './Tooltip'
 export { FOCUS_RING } from './focus-ring'
-export { MotionProvider } from './MotionProvider'
 export { default as HoverHint, type HoverHintProps } from './HoverHint'
 export { default as Button, type ButtonProps } from './Button'

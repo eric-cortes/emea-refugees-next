@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { animate } from 'motion/react'
-import type { MapAspect } from './useMapAspect'
+import type { MapAspect } from '@/hooks/useMapAspect'
 
 export interface MapView {
   x: number

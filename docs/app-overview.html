@@ -640,7 +640,7 @@
                 <li><span class="t">Prettier 3.10.1</span>: consistent formatting.</li>
                 <li><span class="t">Lefthook 2.2.2</span>: pre-commit and pre-push commands.</li>
                 <li>
-                  <span class="t">Node.js 26 / pnpm 11.24.0</span>: pinned development runtime and
+                  <span class="t">Node.js 26 / pnpm 12.26.0</span>: pinned development runtime and
                   package manager.
                 </li>
               </ul>
@@ -1296,8 +1296,9 @@
               <h2>UI and interaction</h2>
               <p>
                 components/UI/ holds shared <span class="t">Base UI</span> parts. Intro/, Layout/,
-                Map/, Cities/, and TerrainMap/ group features. hooks/ holds useMediaQuery; map-local
-                hooks use camelCase so developers can locate shared behavior and feature code.
+                Map/, Cities/, and TerrainMap/ group features. hooks/ holds shared hooks such as useMediaQuery, useMapView, and useMapAspect;
+                providers/ holds MotionProvider, so developers can locate shared behavior and
+                feature code.
               </p>
               <p class="small"><b>Uses:</b> <span class="t">React / Base UI</span></p>
             </section>

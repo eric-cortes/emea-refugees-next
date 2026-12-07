@@ -4,7 +4,7 @@ This bilingual English/German site explains the Balkan refugee route from Lesbos
 
 ## Commands
 
-Use Node 26 (`.nvmrc`) and pnpm 11 (`packageManager` pins pnpm 11.24.0). Use pnpm only.
+Use Node 26 (`.nvmrc`) and pnpm 12 (`packageManager` pins pnpm 12.26.0). Use pnpm only.
 
 - `pnpm install`: install dependencies; `prepare` installs Lefthook hooks when inside Git.
 - `pnpm dev`: start Next.js development.

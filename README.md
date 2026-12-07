@@ -21,7 +21,7 @@ The site is titled "#DieVerdrängtenFlüchtlinge" ("Displaced Refugees"). It is 
 ## Requirements
 
 - Node.js 26 (see `.nvmrc`)
-- pnpm 11
+- pnpm 12
 
 ## Development
 
