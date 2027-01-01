@@ -1,0 +1,1846 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EMEA Balkan route · App guide</title>
+    <!-- Favicon: links to the app's own icon file, so there is only one. Next.js: ../app/icon.svg. Other apps: ../public/favicon.svg. -->
+    <link rel="icon" type="image/svg+xml" href="../app/icon.svg" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #10141c;
+        --panel: #191f2b;
+        --line: #3c4960;
+        --text: #eef2fa;
+        --muted: #b2bfd3;
+        --ask: #edb891;
+        --records: #9cc9ff;
+        --agent: #c4b4ff;
+        --safety: #9ce0ba;
+        --import: #f2a7c8;
+        --tech: #ff6a00;
+        --neon: #39ff14;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        padding-bottom: 120px;
+        font:
+          15px/1.45 system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          sans-serif;
+        color: var(--text);
+        background-color: var(--bg);
+        background-image:
+          repeating-linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--line) 40%, transparent) 0 1px,
+            transparent 1px 24px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--line) 40%, transparent) 0 1px,
+            transparent 1px 24px
+          );
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol {
+        margin: 0;
+      }
+      ul,
+      ol {
+        padding: 0;
+        list-style: none;
+      }
+      a {
+        color: var(--records);
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--records);
+        outline-offset: 3px;
+      }
+      .container {
+        max-width: 1280px;
+        margin-inline: auto;
+        padding-inline: 16px;
+      }
+      @media (min-width: 768px) {
+        .container {
+          padding-inline: 24px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .container {
+          padding-inline: 32px;
+        }
+      }
+      .p1 {
+        --area: var(--ask);
+      }
+      .p2 {
+        --area: var(--records);
+      }
+      .p3 {
+        --area: var(--agent);
+      }
+      .p4 {
+        --area: var(--safety);
+      }
+      .display {
+        font-weight: 700;
+        font-size: clamp(40px, 6.25vw - 8px, 72px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .headline2 {
+        font-weight: 700;
+        font-size: clamp(28px, 1.5625vw + 16px, 36px);
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+      }
+      .subtitle1 {
+        font-weight: 700;
+        font-size: 1.25rem;
+        line-height: 1.3;
+      }
+      .subtitle2 {
+        font-size: 1rem;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+      .lead {
+        font-size: 1.125rem;
+        line-height: 1.6;
+      }
+      .body2 {
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      .label1 {
+        font-size: 0.875rem;
+        line-height: 1.6;
+        font-weight: 650;
+      }
+      .label2 {
+        font-size: 0.75rem;
+        line-height: 1.4;
+        letter-spacing: 0.01em;
+        font-weight: 500;
+      }
+      .eyebrow1 {
+        text-transform: uppercase;
+        font-weight: 750;
+        font-size: 12px;
+        line-height: 1.3;
+        letter-spacing: 0.14em;
+        color: var(--ask);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 44px;
+        padding: 0 20px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        text-decoration: none;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        font-weight: 650;
+      }
+      .btn-primary {
+        background: color-mix(in srgb, var(--records) 15%, var(--panel));
+        border-color: var(--records);
+        color: var(--records);
+      }
+      .btn-primary:hover {
+        background: color-mix(in srgb, var(--records) 25%, var(--panel));
+      }
+      .btn-outline {
+        background: var(--panel);
+        border-color: var(--line);
+        color: var(--text);
+      }
+      .btn-outline:hover {
+        border-color: var(--muted);
+      }
+      /* hero */
+      .hero {
+        padding: 56px 0 40px;
+        text-align: center;
+      }
+      .hero-col {
+        max-width: 880px;
+        margin-inline: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .badge-top {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--ask);
+        border-radius: 8px;
+        padding: 3px 8px;
+        margin-bottom: 24px;
+      }
+      .hero h1 {
+        margin-bottom: 24px;
+      }
+      .hero .lead {
+        color: var(--muted);
+        max-width: 640px;
+        margin-bottom: 32px;
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .hero .label2 {
+        color: var(--muted);
+      }
+      @media (min-width: 768px) {
+        .hero {
+          padding: 80px 0 48px;
+        }
+      }
+      /* map */
+      .map {
+        padding-top: 24px;
+        padding-bottom: 72px;
+        scroll-margin-top: 80px;
+      }
+      .map-head {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .map-head .hint {
+        color: var(--muted);
+      }
+      .root-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .root {
+        width: 100%;
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        min-height: 64px;
+        padding: 16px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-weight: 750;
+        font-size: 1rem;
+        line-height: 1.3;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .root-line {
+        display: none;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: 1fr;
+        position: relative;
+        margin-top: 0;
+      }
+      .col {
+        display: flex;
+        flex-wrap: wrap;
+        align-content: flex-start;
+        padding-bottom: 0;
+      }
+      .nw {
+        position: relative;
+        padding: 12px 8px 0;
+        width: 50%;
+      }
+      .nw.pw {
+        width: 100%;
+        padding-top: 24px;
+      }
+      .nw.first {
+        padding-top: 16px;
+      }
+      .node {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        height: 100%;
+        min-height: 56px;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        line-height: 1.35;
+      }
+      .pw .node {
+        border-color: var(--area);
+        color: var(--area);
+        font-weight: 700;
+        min-height: 72px;
+      }
+      .node .plus {
+        position: absolute;
+        top: 4px;
+        right: 6px;
+        font-size: 0.75rem;
+        line-height: 1.4;
+        font-weight: 650;
+        opacity: 0.45;
+      }
+      .node:hover {
+        border-color: var(--area);
+      }
+      .pw .node:hover {
+        border-color: var(--text);
+      }
+      .node:hover .plus {
+        opacity: 1;
+      }
+      @media (min-width: 768px) {
+        .cols {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .nw {
+          width: 100%;
+        }
+        .node {
+          font-size: 0.875rem;
+          padding: 10px 16px;
+        }
+      }
+      @media (min-width: 1024px) {
+        .cols {
+          grid-template-columns: repeat(4, 1fr);
+        }
+        .root {
+          width: auto;
+          min-width: 360px;
+        }
+        .root-line {
+          display: block;
+          width: 1px;
+          height: 24px;
+          background: var(--line);
+        }
+        .cols::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 12.5%;
+          right: 12.5%;
+          height: 1px;
+          background: var(--line);
+        }
+        .nw::before {
+          content: '';
+          position: absolute;
+          left: 50%;
+          top: 0;
+          width: 1px;
+          height: 12px;
+          background: var(--line);
+        }
+        .nw.first::before {
+          height: 16px;
+        }
+        .nw.pw::before {
+          height: 24px;
+        }
+      }
+      /* layout */
+      .layout {
+        display: block;
+      }
+      .aside {
+        display: none;
+      }
+      @media (min-width: 768px) {
+        .layout {
+          display: grid;
+          grid-template-columns: 40px minmax(0, 1fr);
+          gap: 24px;
+          align-items: start;
+        }
+      }
+      @media (min-width: 1024px) {
+        .layout {
+          grid-template-columns: 240px minmax(0, 1fr);
+          gap: 56px;
+        }
+        .aside {
+          display: block;
+          position: sticky;
+          top: 24px;
+        }
+      }
+      @media (min-width: 768px) and (max-width: 1023.98px) {
+        .layout {
+          display: block;
+        }
+      }
+      .toc {
+        padding: 24px 0;
+      }
+      .toc .eyebrow1 {
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .toc ol {
+        display: flex;
+        flex-direction: column;
+      }
+      .toc a {
+        display: flex;
+        gap: 8px;
+        padding: 8px 0 8px 16px;
+        border-left: 1px solid var(--line);
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      .toc a .num {
+        font-size: 12px;
+        line-height: 1.4;
+        letter-spacing: 0.06em;
+        font-weight: 750;
+        color: var(--muted);
+        padding-top: 2px;
+      }
+      .toc a:hover {
+        color: var(--text);
+      }
+      .toc a[aria-current='location'] {
+        border-left: 2px solid var(--records);
+        padding-left: 15px;
+        color: var(--text);
+        font-weight: 650;
+      }
+      .content {
+        max-width: 880px;
+        min-width: 0;
+      }
+      .overview {
+        padding-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        scroll-margin-top: 96px;
+      }
+      @media (min-width: 768px) {
+        .overview,
+        .pillar-intro p {
+          font-size: 1.125rem;
+          line-height: 28px;
+        }
+      }
+      .overview ul {
+        list-style: disc;
+        padding-left: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .overview li::marker {
+        color: var(--muted);
+      }
+      .overview li a {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-color: var(--line);
+      }
+      .overview li a:hover {
+        text-decoration-color: var(--records);
+      }
+      .pillar {
+        padding-top: 96px;
+        scroll-margin-top: 96px;
+      }
+      .p-head {
+        max-width: 720px;
+        margin-bottom: 40px;
+      }
+      .p-head .eyebrow1 {
+        color: var(--area);
+        margin-bottom: 16px;
+      }
+      .p-head h2 {
+        margin-bottom: 16px;
+      }
+      .p-head > p {
+        color: var(--muted);
+      }
+      @media (min-width: 768px) {
+        .p-head > p {
+          font-size: 1.125rem;
+          line-height: 28px;
+        }
+      }
+      .p-rest {
+        color: var(--muted);
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .p-rest ol {
+        list-style: decimal;
+        padding-left: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .p-rest strong {
+        color: var(--text);
+        font-weight: 700;
+      }
+      .back {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px 0;
+        border-bottom: 1px solid transparent;
+        color: var(--records);
+        text-decoration: none;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        font-weight: 650;
+        margin-top: 16px;
+        align-self: flex-start;
+      }
+      .back:hover {
+        border-bottom-color: var(--records);
+      }
+      .cards {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .card {
+        container-type: inline-size;
+        scroll-margin-top: 96px;
+        border: 1px solid var(--area);
+        background: var(--panel);
+        border-radius: 12px;
+        padding: 24px;
+      }
+      .card:hover {
+        border-color: color-mix(in srgb, var(--area) 55%, var(--text));
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .card-head .eyebrow1 {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        color: var(--area);
+        border-radius: 8px;
+        flex: none;
+      }
+      .summary {
+        margin-bottom: 24px;
+        max-width: 720px;
+      }
+      .cgrid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      .cgrid .hl .eyebrow1 {
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .hl ul {
+        list-style: disc;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      .hl li::marker {
+        color: var(--area);
+      }
+      .cbody {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      @container (min-width:28rem) {
+        .cgrid {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+          gap: 32px;
+        }
+        .hl {
+          border-right: 1px solid var(--line);
+          padding-right: 24px;
+        }
+      }
+      .source {
+        margin-top: 48px;
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 12px;
+        padding: 24px;
+      }
+      @media (min-width: 768px) {
+        .source {
+          padding: 32px;
+        }
+      }
+      .source-title {
+        font-weight: 700;
+        font-size: clamp(24px, 0.78125vw + 18px, 28px);
+        line-height: 1.2;
+        margin-bottom: 8px;
+      }
+      .source p:not(.source-title) {
+        color: var(--muted);
+      }
+      .source a {
+        text-underline-offset: 4px;
+        text-decoration-color: var(--line);
+      }
+      .source a:hover {
+        text-decoration-color: var(--records);
+      }
+      .t {
+        color: var(--tech);
+        font-weight: 800;
+      }
+      .m,
+      code.model {
+        color: var(--neon);
+        font-weight: 800;
+      }
+      code {
+        font-size: 0.92em;
+        color: var(--text);
+      }
+      .cbody ol {
+        list-style: decimal;
+        padding-left: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .cbody ul {
+        list-style: disc;
+        padding-left: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--records);
+        font-weight: 650;
+      }
+      @media print {
+        :root {
+          color-scheme: light;
+          --bg: white;
+          --panel: #f5f6f8;
+          --line: #8894a6;
+          --text: #111827;
+          --muted: #374151;
+          --ask: #8b4a20;
+          --records: #215c97;
+          --agent: #69429a;
+          --safety: #216841;
+          --import: #a3306a;
+          --tech: #a64200;
+        }
+        body {
+          background-image: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="hero-col">
+          <span class="eyebrow1 badge-top">App guide</span>
+          <h1 class="display">How EMEA Balkan route works</h1>
+          <p class="lead">
+            EMEA Balkan route is a website in English and German about the route refugees take from
+            Lesbos to Berlin. Explore what the site shows, where its facts come from and what each
+            tool does.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#map">Explore the map ↓</a>
+            <a class="btn btn-outline" href="#check-yourself">Test yourself</a>
+          </div>
+          <p class="label2">Last updated January 1, 2027</p>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="map container" id="map">
+        <div class="map-head">
+          <span class="eyebrow1">// EMEA Balkan route map</span
+          ><span class="hint label2">[ Click a node to jump to it ]</span>
+        </div>
+        <div class="root-wrap">
+          <div class="root">EMEA Balkan route</div>
+          <div class="root-line"></div>
+        </div>
+        <div class="cols">
+          <div class="col p1">
+            <div class="nw pw">
+              <a class="node" href="#part-1"
+                ><span class="plus" aria-hidden="true">+</span>The big picture</a
+              >
+            </div>
+            <div class="nw first">
+              <a class="node" href="#main-parts"
+                ><span class="plus" aria-hidden="true">+</span>The main parts</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#how-the-parts-talk"
+                ><span class="plus" aria-hidden="true">+</span>How the parts talk</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#words-to-know"
+                ><span class="plus" aria-hidden="true">+</span>Words to know</a
+              >
+            </div>
+          </div>
+          <div class="col p2">
+            <div class="nw pw">
+              <a class="node" href="#part-2"
+                ><span class="plus" aria-hidden="true">+</span>The stack today</a
+              >
+            </div>
+            <div class="nw first">
+              <a class="node" href="#pages"><span class="plus" aria-hidden="true">+</span>Pages</a>
+            </div>
+            <div class="nw">
+              <a class="node" href="#languages-and-content"
+                ><span class="plus" aria-hidden="true">+</span>Languages and content</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#looks-and-movement"
+                ><span class="plus" aria-hidden="true">+</span>Looks and movement</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#maps-and-3d"
+                ><span class="plus" aria-hidden="true">+</span>Maps and 3D</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#checking-tools"
+                ><span class="plus" aria-hidden="true">+</span>Checking tools</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#where-data-comes-from"
+                ><span class="plus" aria-hidden="true">+</span>Where the data comes from</a
+              >
+            </div>
+          </div>
+          <div class="col p3">
+            <div class="nw pw">
+              <a class="node" href="#part-3"
+                ><span class="plus" aria-hidden="true">+</span>How it works</a
+              >
+            </div>
+            <div class="nw first">
+              <a class="node" href="#opening-the-site"
+                ><span class="plus" aria-hidden="true">+</span>Opening the site</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#route-map"
+                ><span class="plus" aria-hidden="true">+</span>The route map</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#causes-chart"
+                ><span class="plus" aria-hidden="true">+</span>The chart of causes</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#city-pages"
+                ><span class="plus" aria-hidden="true">+</span>City pages and sources</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#terrain"
+                ><span class="plus" aria-hidden="true">+</span>The 3D terrain</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#one-example"
+                ><span class="plus" aria-hidden="true">+</span>One example from start to finish</a
+              >
+            </div>
+          </div>
+          <div class="col p4">
+            <div class="nw pw">
+              <a class="node" href="#part-4"
+                ><span class="plus" aria-hidden="true">+</span>Working on it</a
+              >
+            </div>
+            <div class="nw first">
+              <a class="node" href="#running-it"
+                ><span class="plus" aria-hidden="true">+</span>Running it</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#checks-and-tests"
+                ><span class="plus" aria-hidden="true">+</span>Checks and tests</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#folders"
+                ><span class="plus" aria-hidden="true">+</span>Folders</a
+              >
+            </div>
+            <div class="nw">
+              <a class="node" href="#check-yourself"
+                ><span class="plus" aria-hidden="true">+</span>Check yourself</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="container">
+        <div class="layout">
+          <aside class="aside">
+            <nav class="toc" aria-label="On this page">
+              <p class="eyebrow1">On this page</p>
+              <ol>
+                <li><a href="#overview" aria-current="location">Overview</a></li>
+                <li>
+                  <a href="#part-1"><span class="num">01</span><span>The big picture</span></a>
+                </li>
+                <li>
+                  <a href="#part-2"><span class="num">02</span><span>The stack today</span></a>
+                </li>
+                <li>
+                  <a href="#part-3"><span class="num">03</span><span>How it works</span></a>
+                </li>
+                <li>
+                  <a href="#part-4"><span class="num">04</span><span>Working on it</span></a>
+                </li>
+              </ol>
+            </nav>
+          </aside>
+          <div class="content">
+            <section class="overview" id="overview">
+              <p>
+                EMEA Balkan route is a website about refugee routes across Europe, from Lesbos to
+                Berlin. Readers use it to follow the route on a map, read about places along it and
+                check the sources. The site does not use an AI model.
+              </p>
+              <p>
+                The site’s own title is “#DieVerdrängtenFlüchtlinge” (“Displaced Refugees”). It was
+                first made for <span class="t">Vice Media Global</span> and its editorial team. The
+                content is static: this means it is written into the project’s files and does not
+                change while you read. It is not a live news feed.
+              </p>
+              <p>
+                Everything described here is built. The project’s documents list no planned
+                features.
+              </p>
+              <p>This page has four parts:</p>
+              <ul>
+                <li><a href="#part-1">The big picture</a></li>
+                <li><a href="#part-2">The stack today</a></li>
+                <li><a href="#part-3">How it works</a></li>
+                <li><a href="#part-4">Working on it</a></li>
+              </ul>
+              <p>
+                How to read it: <span class="t">orange text</span> is a technology or a company.
+                <span class="m">Neon green text</span> would be an AI model or agent, but this site
+                has none. Every tool is marked Built or Planned.
+              </p>
+            </section>
+
+            <section class="pillar p1" id="part-1">
+              <div class="p-head">
+                <p class="eyebrow1">// Part 01 · 3 topics</p>
+                <h2 class="headline2">The big picture</h2>
+                <p>
+                  What the app is made of, how the pieces talk to each other, and the words you need
+                  for the rest of the page.
+                </p>
+                <a class="back" href="#map">↑ Back to map</a>
+              </div>
+              <div class="cards">
+                <article class="card" id="main-parts">
+                  <div class="card-head">
+                    <span class="eyebrow1">1.1</span>
+                    <h3 class="subtitle1">The main parts</h3>
+                  </div>
+                  <p class="summary">
+                    The site is one web app with its content stored in files, and no database.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>Pages: what you read and click.</li>
+                        <li>Content files: texts, numbers, places and sources.</li>
+                        <li>Media: photos, video and map pictures.</li>
+                        <li>No database, no accounts, no AI model.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <p>
+                        Think of an illustrated atlas. The pages are what you leaf through. The
+                        content files are the manuscript behind them. The media are the pictures
+                        glued in.
+                      </p>
+                      <p>
+                        The program that builds the pages runs partly on a server (a computer that
+                        sends pages to readers) and partly in your browser (the program you use to
+                        view websites). The long articles are prepared on the server. The moving
+                        parts, such as the map and the 3D view, run in the browser.
+                      </p>
+                      <p>
+                        A database is a program that stores records which change over time. This
+                        site does not have one, because its content is fixed.
+                      </p>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="how-the-parts-talk">
+                  <div class="card-head">
+                    <span class="eyebrow1">1.2</span>
+                    <h3 class="subtitle1">How the parts talk</h3>
+                  </div>
+                  <p class="summary">
+                    The address you open decides the language and the page, and the page is filled
+                    from the content files.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>Every address starts with <code>/en/</code> or <code>/de/</code>.</li>
+                        <li>The browser only gets the texts its moving parts need.</li>
+                        <li>Links to sources lead to other websites.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ol>
+                        <li>You open an address, like a reader asking for a page by number.</li>
+                        <li>
+                          A small doorkeeper file, <code>proxy.ts</code>, makes sure the address has
+                          a language in it.
+                        </li>
+                        <li>
+                          The app takes the texts for that language and the facts from the settings
+                          files, and builds the page.
+                        </li>
+                        <li>
+                          Your browser shows it and loads photos, the video or the terrain picture
+                          when a page needs them.
+                        </li>
+                      </ol>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="words-to-know">
+                  <div class="card-head">
+                    <span class="eyebrow1">1.3</span>
+                    <h3 class="subtitle1">Words to know</h3>
+                  </div>
+                  <p class="summary">A few words come up again and again on this page.</p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>Route words: period, chapter, story, waypoint.</li>
+                        <li>Technical words: component, locale, heightmap.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ul>
+                        <li>
+                          <strong>Period</strong>: one stretch of time on the map, such as
+                          2018–2020.
+                        </li>
+                        <li><strong>Chapter</strong>: a place with its own page and article.</li>
+                        <li>
+                          <strong>Story</strong>: a short fact about a place, shown in a panel that
+                          slides in.
+                        </li>
+                        <li><strong>Waypoint</strong>: a named point that a route passes.</li>
+                        <li>
+                          <strong>Component</strong>: one building block of a screen, like a single
+                          brick.
+                        </li>
+                        <li>
+                          <strong>Locale</strong>: a language setting, here English or German.
+                        </li>
+                        <li>
+                          <strong>Heightmap</strong>: a picture whose colors store how high the
+                          ground is.
+                        </li>
+                        <li>
+                          <strong>Package</strong>: ready-made code from others that the app reuses,
+                          like a ready-made part for a bike.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+              </div>
+            </section>
+
+            <section class="pillar p2" id="part-2">
+              <div class="p-head">
+                <p class="eyebrow1">// Part 02 · 6 topics</p>
+                <h2 class="headline2">The stack today</h2>
+                <p>
+                  A stack is the set of tools an app is built with. Here is each one, what it does
+                  and why the app needs it. Version numbers come from <code>package.json</code>, the
+                  app’s shopping list of packages.
+                </p>
+                <a class="back" href="#map">↑ Back to map</a>
+              </div>
+              <div class="cards">
+                <article class="card" id="pages">
+                  <div class="card-head">
+                    <span class="eyebrow1">2.1</span>
+                    <h3 class="subtitle1">Pages</h3>
+                  </div>
+                  <p class="summary">
+                    Five tools turn the project’s files into pages you can open and click.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li><span class="t">Next.js</span> 16.5.0: Built.</li>
+                        <li><span class="t">React</span> 19.3.1: Built.</li>
+                        <li><span class="t">TypeScript</span> 6.0.3: Built.</li>
+                        <li><span class="t">Node.js</span> 26: Built.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ul>
+                        <li>
+                          <span class="t">Next.js</span> (Built): a framework, which is a ready-made
+                          skeleton for a website. It gives each page its address and builds the
+                          pages. Without it, all of that would be written by hand.
+                        </li>
+                        <li>
+                          <span class="t">React</span> (Built): builds screens out of components.
+                          The app needs it so that the map, drawers and switches react to clicks.
+                        </li>
+                        <li>
+                          <span class="t">React DOM</span> 19.3.1 (Built): the part of
+                          <span class="t">React</span> that puts those components into a web page.
+                        </li>
+                        <li>
+                          <span class="t">TypeScript</span> (Built): JavaScript, the language of web
+                          pages, with labels that say what kind of value goes where. Mistakes show
+                          up before readers meet them.
+                        </li>
+                        <li>
+                          <span class="t">Node.js</span> (Built): the program that runs JavaScript
+                          outside a browser. It runs the app on a computer or server.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="languages-and-content">
+                  <div class="card-head">
+                    <span class="eyebrow1">2.2</span>
+                    <h3 class="subtitle1">Languages and content</h3>
+                  </div>
+                  <p class="summary">
+                    Texts live in one file set per language, and facts such as places and numbers
+                    live in settings files.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li><span class="t">next-intl</span> 4.16.4: Built.</li>
+                        <li><span class="t">JSON</span> text files: Built.</li>
+                        <li>English and German must have the same entries.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ul>
+                        <li>
+                          <span class="t">next-intl</span> (Built): picks the English or German
+                          text, puts the language into the address and writes numbers the local way.
+                        </li>
+                        <li>
+                          <span class="t">JSON</span> (Built): a simple file format made of names
+                          and values, like a two-column list. The files sit in
+                          <code>messages/en/</code> and <code>messages/de/</code>.
+                        </li>
+                        <li>
+                          Settings files in <code>config/</code> (Built): places, routes, terrain
+                          areas, chart numbers and source links. They keep facts apart from screen
+                          code.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="looks-and-movement">
+                  <div class="card-head">
+                    <span class="eyebrow1">2.3</span>
+                    <h3 class="subtitle1">Looks and movement</h3>
+                  </div>
+                  <p class="summary">
+                    These tools give the site its dark look, its controls and its gentle movement.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>The site has a dark look only, by choice.</li>
+                        <li>Movement stops for people who ask their device for less motion.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ul>
+                        <li>
+                          <span class="t">Tailwind CSS</span> 4.3.5 (Built): short style names
+                          written next to each element, for color, size and spacing.
+                        </li>
+                        <li>
+                          <span class="t">@tailwindcss/postcss</span> 4.3.5 (Built): the adapter
+                          that turns those names into real style rules during the build.
+                        </li>
+                        <li>
+                          <span class="t">clsx</span> 2.1.1 and
+                          <span class="t">tailwind-merge</span> 3.7.1 (Built): join style names and
+                          settle clashes between them.
+                        </li>
+                        <li>
+                          <span class="t">Base UI</span> 1.9.0 (Built): ready-made controls such as
+                          buttons, side panels, switches and small hint bubbles. They also work with
+                          a keyboard.
+                        </li>
+                        <li>
+                          <span class="t">react-icons</span> 5.7.0 (Built): a set of small symbols,
+                          such as the reset arrow.
+                        </li>
+                        <li>
+                          <span class="t">Motion</span> 14.14.0 (Built): handles movement, such as
+                          numbers counting up and pages fading in.
+                        </li>
+                        <li>
+                          <span class="t">Adobe Typekit</span> (Built): an online font service that
+                          delivers the site’s typeface, Aktiv Grotesk.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="maps-and-3d">
+                  <div class="card-head">
+                    <span class="eyebrow1">2.4</span>
+                    <h3 class="subtitle1">Maps and 3D</h3>
+                  </div>
+                  <p class="summary">
+                    The flat maps are drawings made of lines, and the landscapes are 3D models.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li><span class="t">Three.js</span> 0.187.0: Built.</li>
+                        <li>3D needs a browser that supports <span class="t">WebGL</span>.</li>
+                        <li>City pages show 3D on wide screens and a flat map on narrow ones.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ul>
+                        <li>
+                          <span class="t">SVG</span> (Built): a picture format made of shapes, not
+                          dots. It stays sharp when you zoom. The Europe map uses it.
+                        </li>
+                        <li>
+                          <span class="t">WebGL</span> (Built): the browser’s way of drawing 3D with
+                          the graphics chip.
+                        </li>
+                        <li>
+                          <span class="t">Three.js</span> (Built): a library, meaning a box of
+                          ready-made code, for building 3D scenes. It shapes and colors the land.
+                        </li>
+                        <li>
+                          <span class="t">React Three Fiber</span> 9.8.2 (Built): lets the 3D scene
+                          be written as <span class="t">React</span> components.
+                        </li>
+                        <li>
+                          <span class="t">Drei</span> 10.7.9 (Built): extra helpers for that scene,
+                          such as turning the model by dragging.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="checking-tools">
+                  <div class="card-head">
+                    <span class="eyebrow1">2.5</span>
+                    <h3 class="subtitle1">Checking tools</h3>
+                  </div>
+                  <p class="summary">
+                    These tools do not show up on the site. They catch mistakes while people work on
+                    it.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>
+                          Checks run on your computer and again on <span class="t">GitHub</span>.
+                        </li>
+                        <li>The app has no automated tests.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ul>
+                        <li>
+                          <span class="t">pnpm</span> 12.26.0 (Built): the package manager, which
+                          fetches packages at the listed versions.
+                        </li>
+                        <li>
+                          <span class="t">ESLint</span> 10.16.0 (Built): a linter, like a spelling
+                          checker for code. <span class="t">eslint-config-next</span> 16.5.0 and
+                          <span class="t">@typescript-eslint/parser</span> 8.74.0 teach it
+                          <span class="t">Next.js</span> rules and
+                          <span class="t">TypeScript</span>.
+                        </li>
+                        <li>
+                          <span class="t">Prettier</span> 3.10.1 (Built): lays out code the same way
+                          every time.
+                        </li>
+                        <li>
+                          Type packages (Built): <span class="t">@types/node</span> 26.6.6,
+                          <span class="t">@types/react</span> 19.3.0,
+                          <span class="t">@types/react-dom</span> 19.3.0 and
+                          <span class="t">@types/three</span> 0.187.0 give
+                          <span class="t">TypeScript</span> the labels for those tools.
+                        </li>
+                        <li>
+                          <span class="t">Lefthook</span> 2.2.2 (Built): runs checks automatically
+                          when work is saved into <span class="t">Git</span>, the tool that keeps
+                          the history of the files, and again before it is sent on.
+                        </li>
+                        <li>
+                          <span class="t">GitHub Actions</span> (Built): runs the checks and a build
+                          on <span class="t">GitHub</span>, a website that hosts the project.
+                          <span class="t">actionlint</span> checks those instructions, and
+                          <span class="t">gitleaks</span> looks for passwords left in files by
+                          mistake.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="where-data-comes-from">
+                  <div class="card-head">
+                    <span class="eyebrow1">2.6</span>
+                    <h3 class="subtitle1">Where the data comes from</h3>
+                  </div>
+                  <p class="summary">
+                    The facts come from published data, reports and news, collected by hand into the
+                    project’s files.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>The site says all numbers are minimum figures.</li>
+                        <li>The Sources page says: accessed 10 October 2026.</li>
+                        <li>Nothing is fetched live from these publishers to fill the pages.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ul>
+                        <li>
+                          <strong>Data</strong>: for example <span class="t">IOM</span> (the
+                          International Organization for Migration) and its Missing Migrants
+                          Project, <span class="t">UNHCR</span> (the UN Refugee Agency) and
+                          <span class="t">Eurostat</span> (the EU’s statistics office).
+                        </li>
+                        <li>
+                          <strong>Reports</strong>: for example the
+                          <span class="t">Border Violence Monitoring Network</span> and the
+                          <span class="t">Mixed Migration Centre</span>.
+                        </li>
+                        <li>
+                          <strong>Reporting</strong>: news articles, for example from
+                          <span class="t">VICE</span> and <span class="t">N1</span>.
+                        </li>
+                        <li>
+                          <strong>Temperatures</strong>: usual values for 1991–2020 from
+                          <span class="t">Open-Meteo</span>.
+                        </li>
+                        <li>
+                          <strong>Photos</strong>: the picture credits link to
+                          <span class="t">Wikimedia Commons</span>, with author and license where
+                          listed.
+                        </li>
+                        <li>
+                          <strong>Maps</strong>: the Imprint page (the site’s legal notice) credits
+                          <span class="t">Mapzen</span> Terrain Tiles, Copernicus EU-DEM,
+                          <span class="t">U.S. Geological Survey</span> data,
+                          <span class="t">NOAA</span> ETOPO1 and
+                          <span class="t">Natural Earth</span> borders.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+              </div>
+            </section>
+
+            <section class="pillar p3" id="part-3">
+              <div class="p-head">
+                <p class="eyebrow1">// Part 03 · 6 topics</p>
+                <h2 class="headline2">How it works</h2>
+                <p>
+                  The main features in the order a reader meets them, then one example from start to
+                  finish.
+                </p>
+                <a class="back" href="#map">↑ Back to map</a>
+              </div>
+              <div class="cards">
+                <article class="card" id="opening-the-site">
+                  <div class="card-head">
+                    <span class="eyebrow1">3.1</span>
+                    <h3 class="subtitle1">Opening the site</h3>
+                  </div>
+                  <p class="summary">A short video opens the site and leads to the map.</p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>Status: Built.</li>
+                        <li>English is the starting language.</li>
+                        <li>A menu on the other pages switches the language.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <p>What happens when a reader opens the site:</p>
+                      <ol>
+                        <li>The address gets <code>/en/</code> or <code>/de/</code> in front.</li>
+                        <li>A video plays without sound, with the title over it.</li>
+                        <li>
+                          The reader presses Explore, or waits for the video to end, and the map
+                          opens.
+                        </li>
+                        <li>
+                          From the map and the pages after it, the menu leads to Intro, Map,
+                          Sources, Imprint and the other language.
+                        </li>
+                      </ol>
+                      <p>
+                        An address that does not exist shows “Page not found” with a way back to the
+                        map.
+                      </p>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="route-map">
+                  <div class="card-head">
+                    <span class="eyebrow1">3.2</span>
+                    <h3 class="subtitle1">The route map</h3>
+                  </div>
+                  <p class="summary">
+                    A map of Europe shows selected routes for four periods and opens places.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>Status: Built.</li>
+                        <li>
+                          Periods: summer 2015 (until 15 September), October 2015 to March 2016,
+                          2018–2020 and 2025.
+                        </li>
+                        <li>The map says: selected routes, not one person’s journey.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ol>
+                        <li>
+                          The reader picks a period. The app reads its points from
+                          <code>config/routes.ts</code> and draws the lines.
+                        </li>
+                        <li>
+                          A text box explains that period and names its sources. The choice is kept
+                          in the address and remembered for this visit.
+                        </li>
+                        <li>
+                          A chapter label opens a city page: Lesbos, Athens, Sarajevo, Bihać, Vienna
+                          or Berlin.
+                        </li>
+                        <li>
+                          A story label opens a side panel with text and a source: Damascus,
+                          Lampedusa, Rome, Budapest, Prague, Warsaw or Evros. All but Evros also
+                          show a short video.
+                        </li>
+                        <li>
+                          The reader can drag the map, zoom with Ctrl or ⌘ and scroll, and press
+                          Reset view.
+                        </li>
+                      </ol>
+                      <p>
+                        For readers who ask for less motion, the route appears at once instead of
+                        being drawn.
+                      </p>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="causes-chart">
+                  <div class="card-head">
+                    <span class="eyebrow1">3.3</span>
+                    <h3 class="subtitle1">The chart of causes</h3>
+                  </div>
+                  <p class="summary">
+                    Beside the map, a chart lists recorded deaths and disappearances by cause, based
+                    on the IOM Missing Migrants Project.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>Status: Built.</li>
+                        <li>Covers 2014 to October 2026; 2026 is not complete.</li>
+                        <li>These are minimum numbers.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <p>
+                        The site shows these totals, with IOM Missing Migrants Project as source:
+                      </p>
+                      <ul>
+                        <li>Western Balkans route: 448 people dead or missing.</li>
+                        <li>
+                          Türkiye–Europe land route (including Evros): 317 people dead or missing.
+                        </li>
+                      </ul>
+                      <p>
+                        Each cause has its own bar. The chart’s own note says the figures show what
+                        was recorded, not how dangerous each route is. The numbers are stored in
+                        <code>config/causes.ts</code> and are updated by editing that file.
+                      </p>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="city-pages">
+                  <div class="card-head">
+                    <span class="eyebrow1">3.4</span>
+                    <h3 class="subtitle1">City pages and sources</h3>
+                  </div>
+                  <p class="summary">
+                    Each of six places has an article with numbered notes that lead to the sources.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>Status: Built.</li>
+                        <li>Chapter order: Lesbos, Athens, Sarajevo, Bihać, Vienna, Berlin.</li>
+                        <li>One Sources page lists the publications in three groups.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ol>
+                        <li>
+                          The page shows the article, who was involved, photos with credits, and one
+                          key number with its source.
+                        </li>
+                        <li>
+                          A small raised number after a sentence is a footnote. Pressing it jumps to
+                          the source list at the bottom.
+                        </li>
+                        <li>
+                          <code>CityArticle.tsx</code> numbers the sources in the order they first
+                          appear.
+                        </li>
+                        <li>
+                          Arrows lead to the previous and next chapter. The small round map leads
+                          back to the map, on the period chosen before.
+                        </li>
+                      </ol>
+                      <p>
+                        Publication titles stay in their original wording in both languages, so you
+                        can find the original. Buttons near the title share the page on Twitter or
+                        Facebook.
+                      </p>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="terrain">
+                  <div class="card-head">
+                    <span class="eyebrow1">3.5</span>
+                    <h3 class="subtitle1">The 3D terrain</h3>
+                  </div>
+                  <p class="summary">
+                    On wide screens, city pages show the land of the region as a model you can turn.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>Status: Built.</li>
+                        <li>Colors can show height or the usual temperature of a season.</li>
+                        <li>Heights are stretched so that mountains are easier to see.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ol>
+                        <li>
+                          The app loads a heightmap, a picture that stores height in its colors.
+                        </li>
+                        <li>
+                          <code>load-heightmap.ts</code> reads every dot of it: how high it is and
+                          whether it lies inside the country.
+                        </li>
+                        <li>
+                          The app builds a surface from those values and shows the city on it.
+                        </li>
+                        <li>
+                          The reader drags to turn it. A season button recolors it, using
+                          <span class="t">Open-Meteo</span> values for 1991–2020. For other heights
+                          the app estimates 6.5 °C colder per 1,000 metres up.
+                        </li>
+                      </ol>
+                      <p>
+                        If loading fails, a Try again button appears. Without
+                        <span class="t">WebGL</span>, a message explains why no 3D view is shown. On
+                        the Sarajevo page, a marker for the Drina river opens a photo and a story.
+                      </p>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="one-example">
+                  <div class="card-head">
+                    <span class="eyebrow1">3.6</span>
+                    <h3 class="subtitle1">One example from start to finish</h3>
+                  </div>
+                  <p class="summary">
+                    A reader looks up a number about Lesbos and checks its source.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>Status: Built.</li>
+                        <li>Every step uses content stored in the project.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <p>
+                        The reader wants: “I want to know about the crossing to Lesbos, and who the
+                        numbers come from.”
+                      </p>
+                      <ol>
+                        <li>
+                          The reader opens the English site and presses Explore, on a screen built
+                          with
+                          <span class="t">React</span>.
+                        </li>
+                        <li>
+                          On the map, they choose summer 2015 and press the Lesbos label.
+                          <span class="t">Next.js</span> opens the city page.
+                        </li>
+                        <li>
+                          The page shows 804 dead and missing on the Eastern Mediterranean route in
+                          2015, source IOM Missing Migrants Project.
+                        </li>
+                        <li>
+                          The article adds that IOM recorded 295 dead and missing near Lesbos that
+                          year, and that these are minimum numbers because many deaths are never
+                          recorded.
+                        </li>
+                        <li>
+                          The reader presses the footnote, then the source link, which opens the
+                          publisher’s website in a new tab.
+                        </li>
+                      </ol>
+                      <p>
+                        Remember: the site presents and cites; the publisher is where the figure
+                        comes from.
+                      </p>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+              </div>
+            </section>
+
+            <section class="pillar p4" id="part-4">
+              <div class="p-head">
+                <p class="eyebrow1">// Part 04 · 4 topics</p>
+                <h2 class="headline2">Working on it</h2>
+                <p>
+                  How to start the site, check it and find your way around the files. Nothing is
+                  planned in the project’s documents, so this part covers daily work. It ends with a
+                  short quiz.
+                </p>
+                <a class="back" href="#map">↑ Back to map</a>
+              </div>
+              <div class="cards">
+                <article class="card" id="running-it">
+                  <div class="card-head">
+                    <span class="eyebrow1">4.1</span>
+                    <h3 class="subtitle1">Running it</h3>
+                  </div>
+                  <p class="summary">Two commands start a copy of the site on your own computer.</p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>
+                          You need <span class="t">Node.js</span> 26 and
+                          <span class="t">pnpm</span> 12.
+                        </li>
+                        <li>No database and no passwords are needed.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <p>
+                        A command is a line of text you type to tell the computer what to do. Type
+                        these in the project folder:
+                      </p>
+                      <ol>
+                        <li><code>pnpm install</code> fetches the packages.</li>
+                        <li>
+                          <code>pnpm dev</code> starts the site for working on it. It prints the
+                          address to open.
+                        </li>
+                        <li>
+                          <code>pnpm build</code> and then <code>pnpm start</code> make and serve
+                          the finished version.
+                        </li>
+                      </ol>
+                      <p>
+                        If the packages were installed on another kind of system, run
+                        <code>pnpm install</code> again on yours.
+                      </p>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="checks-and-tests">
+                  <div class="card-head">
+                    <span class="eyebrow1">4.2</span>
+                    <h3 class="subtitle1">Checks and tests</h3>
+                  </div>
+                  <p class="summary">
+                    One command runs the four checks, and there are no automated tests.
+                  </p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li><code>pnpm validate</code> runs all four checks.</li>
+                        <li>Tests are added only after the project owner agrees.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <p>
+                        A test is a small program that tries a feature and reports whether it
+                        behaved. This app has none. The checks look at the code itself:
+                      </p>
+                      <ul>
+                        <li><code>pnpm lint</code>: looks for likely mistakes.</li>
+                        <li><code>pnpm format:check</code>: looks at the layout of files.</li>
+                        <li><code>pnpm typecheck</code>: looks at the value labels.</li>
+                        <li><code>pnpm check:tailwind</code>: looks at the styling rules.</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="folders">
+                  <div class="card-head">
+                    <span class="eyebrow1">4.3</span>
+                    <h3 class="subtitle1">Folders</h3>
+                  </div>
+                  <p class="summary">Each kind of file has its own drawer.</p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>To change a text, look in <code>messages/</code>.</li>
+                        <li>To change a fact or a number, look in <code>config/</code> too.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <ul>
+                        <li><code>app/</code>: the pages and their shared frames.</li>
+                        <li><code>components/</code>: the building blocks of the screens.</li>
+                        <li><code>config/</code>: places, routes, chart numbers, sources.</li>
+                        <li><code>messages/</code>: English and German texts.</li>
+                        <li><code>public/assets/</code>: video, photos and map pictures.</li>
+                        <li><code>i18n/</code>: language settings.</li>
+                        <li>
+                          <code>hooks/</code>, <code>lib/</code>, <code>utils/</code>,
+                          <code>providers/</code>: small shared helpers.
+                        </li>
+                        <li><code>docs/</code>: this page, the overview page and screenshots.</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+                <article class="card" id="check-yourself">
+                  <div class="card-head">
+                    <span class="eyebrow1">4.4</span>
+                    <h3 class="subtitle1">Check yourself</h3>
+                  </div>
+                  <p class="summary">This is a short quiz on what you just read.</p>
+                  <div class="cgrid">
+                    <aside class="hl">
+                      <p class="eyebrow1">Highlights</p>
+                      <ul>
+                        <li>4 questions.</li>
+                        <li>Think first, then open the answer.</li>
+                      </ul>
+                    </aside>
+                    <div class="cbody">
+                      <p>Why does the site work without a database?</p>
+                      <details>
+                        <summary>Show answer</summary>
+                        <p>Its content is fixed and written into files.</p>
+                      </details>
+                      <p>What do you need to do when you add a new English text?</p>
+                      <details>
+                        <summary>Show answer</summary>
+                        <p>Add the German text under the same name, because both must match.</p>
+                      </details>
+                      <p>What happens if a browser cannot show 3D?</p>
+                      <details>
+                        <summary>Show answer</summary>
+                        <p>A message explains that the 3D terrain needs WebGL.</p>
+                      </details>
+                      <p>Why should the numbers not be read as a full count?</p>
+                      <details>
+                        <summary>Show answer</summary>
+                        <p>The site says they are minimum figures.</p>
+                      </details>
+                    </div>
+                  </div>
+                  <a class="back" href="#map">↑ Back to map</a>
+                </article>
+              </div>
+            </section>
+            <div class="source">
+              <p class="source-title">Where this comes from</p>
+              <p>
+                Based on <code>README.md</code>, <code>AGENTS.md</code>,
+                <a href="app-overview.html">app-overview.html</a> and the app's code.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      ;(function () {
+        var links = document.querySelectorAll('.toc a')
+        var map = {}
+        links.forEach(function (l) {
+          map[l.getAttribute('href').slice(1)] = l
+        })
+        function set(id) {
+          links.forEach(function (l) {
+            l.removeAttribute('aria-current')
+          })
+          if (map[id]) map[id].setAttribute('aria-current', 'location')
+        }
+        if (!('IntersectionObserver' in window)) return
+        var ids = Object.keys(map)
+        var io = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) set(e.target.id)
+            })
+          },
+          { rootMargin: '-20% 0px -70% 0px' }
+        )
+        ids.forEach(function (id) {
+          var el = document.getElementById(id)
+          if (el) io.observe(el)
+        })
+      })()
+    </script>
+  </body>
+</html>

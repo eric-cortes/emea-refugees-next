@@ -47,7 +47,7 @@ This app has no tests. Add test setup only after explicit user approval. Once a 
 - Before a UI change, check it against `/Users/work/Repositories/personal/audits` (start with `audits/README.md`, then `react-ui-components/`). If a change conflicts with a rule there, say so and ask first.
 - Put shared UI in the nearest shared `layout.tsx`. Internal navigation uses `<Link>` or the router, never `window.location` or plain anchors; plain anchors are fine for external destinations. Article footnotes use local fragment links. Preserve trailing slashes, local state, and children across navigation. Avoid remounts and full reloads.
 - No memo by default. Do not use direct DOM access unless it is the last resort and an approved exception below applies.
-- Keep `docs/app-overview.html` updated; its template CSS, layout, and script stay unchanged. Never say a change is clean or passing unless the relevant check ran. Explain each rule exception in the reply and a short code comment.
+- Keep `docs/app-overview.html` and `docs/app-guide.html` updated; their template CSS, layout, and script stay unchanged. Never say a change is clean or passing unless the relevant check ran. Explain each rule exception in the reply and a short code comment.
 
 ## Approved exceptions
 
